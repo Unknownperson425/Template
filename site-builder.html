@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f4ee">
+<title>Launch Kit — Website Builder</title>
+<style>
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#173a32;background:#f6f4ee;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0}
+header{background:#173a32;color:#fff;padding:1.4rem max(1.25rem,calc((100vw - 64rem)/2))}
+header p{margin:.25rem 0 0;color:#d4e5d8}
+main{max-width:64rem;margin:2rem auto;padding:0 1.25rem 3rem}
+h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.4rem 0}
+.intro{max-width:48rem;line-height:1.6;color:#415950}
+form{display:grid;gap:1.25rem}
+fieldset{min-width:0;margin:0;padding:1.3rem;border:1px solid #d5ddd4;border-radius:14px;background:white}
+legend{padding:0 .4rem;font-weight:750;font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+label{display:grid;gap:.4rem;font-weight:650;font-size:.92rem}
+label.full{grid-column:1/-1}
+input,textarea{width:100%;min-height:44px;padding:.7rem .75rem;border:1px solid #aebdb4;border-radius:8px;font:inherit;color:#172721;background:#fff}
+textarea{min-height:6rem;resize:vertical}
+input[type=file]{padding:.5rem}
+input[type=color]{padding:.25rem;height:46px}
+.hint{font-size:.82rem;font-weight:400;color:#53675d;line-height:1.5}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
+button{min-height:48px;padding:.7rem 1.2rem;border:0;border-radius:99px;background:#bc6d51;color:#171c18;font:700 1rem system-ui;cursor:pointer}
+button:hover{filter:brightness(1.06)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #367763;outline-offset:2px}
+#status{font-weight:600;line-height:1.5}
+@media(max-width:42rem){main{margin-top:1.25rem}.grid{grid-template-columns:1fr}label.full{grid-column:auto}fieldset{padding:1rem}}
+</style>
+</head>
+<body>
+<header>
+  <strong>LAUNCH KIT</strong>
+  <p>Your business website, ready to publish.</p>
+</header>
+<main>
+  <h1>Build your website</h1>
+  <p class="intro">Add your business details and photos, then download a complete website ZIP. Everything is prepared in your browser; your form entries and uploaded files are not sent anywhere. Extract the downloaded ZIP and upload its contents to your web host.</p>
+  <form id="builder">
+    <fieldset>
+      <legend>Business and website copy</legend>
+      <div class="grid">
+        <label>Business name<input name="businessName" required value="Your Business Name"></label>
+        <label>Area or city<input name="area" required placeholder="e.g. Austin, Texas"></label>
+        <label class="full">Headline<input name="headline" required value="Great care, right here in your neighborhood"></label>
+        <label class="full">Introductory copy<textarea name="intro" required>Tell visitors who you are, what you do, and what makes your business a great choice.</textarea></label>
+        <label class="full">Services or products <span class="hint">One item per line. Each line becomes a card on the website.</span><textarea name="services" required>Personalized consultations
+Quality service
+Friendly support</textarea></label>
+        <label class="full">About your business <textarea name="about">Share a little about your team, your experience, and how you help customers.</textarea></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Photos and video</legend>
+      <div class="grid">
+        <label>Logo image <span class="hint">Optional. PNG, JPG, SVG, or WebP.</span><input name="logo" type="file" accept="image/*"></label>
+        <label>Hero photo <span class="hint">Optional. Shown at the top of the website.</span><input name="heroImage" type="file" accept="image/*"></label>
+        <label class="full">Gallery photos <span class="hint">Optional. Select multiple images.</span><input name="gallery" type="file" accept="image/*" multiple></label>
+        <label class="full">Business video <span class="hint">Optional. MP4 or WebM recommended.</span><input name="video" type="file" accept="video/mp4,video/webm,video/*"></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Contact and location</legend>
+      <div class="grid">
+        <label>Phone<input name="phone" type="tel" required placeholder="+1 555 123 4567"></label>
+        <label>Email<input name="email" type="email" required placeholder="hello@example.com"></label>
+        <label>WhatsApp number <span class="hint">Optional. Include country code, digits only.</span><input name="whatsapp" type="tel" inputmode="numeric" placeholder="15551234567"></label>
+        <label>Street address<input name="address" placeholder="123 Main Street"></label>
+        <label class="full">Business hours <span class="hint">Optional. One line per day or schedule.</span><textarea name="hours" placeholder="Monday–Friday: 9:00 AM–5:00 PM&#10;Saturday: By appointment"></textarea></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Branding and optional ads</legend>
+      <div class="grid">
+        <label>Accent color<input name="accent" type="color" value="#bc6d51"></label>
+        <label>Google Maps link <span class="hint">Optional. Paste a share link for your location.</span><input name="maps" type="url" placeholder="https://maps.google.com/?q=..."></label>
+        <label>Meta Pixel ID <span class="hint">Optional. Leave blank to disable tracking.</span><input name="metaPixelId" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Digits only"></label>
+        <label>Google Ads tag ID <span class="hint">Optional. Use an AW-... ID.</span><input name="googleTagId" pattern="AW-[A-Za-z0-9]+" placeholder="AW-123456789"></label>
+      </div>
+    </fieldset>
+    <div class="actions">
+      <button type="submit">Download my website ZIP</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </div>
+  </form>
+</main>
+<script>
+(() => {
+  const form = document.getElementById('builder');
+  const status = document.getElementById('status');
+  const encoder = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
+    crcTable[n] = c >>> 0;
+  }
+
+  const escapeHtml = value => String(value).replace(/[&<>"']/g, char => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  })[char]);
+  const safeName = name => name.normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'upload';
+  const crc32 = bytes => {
+    let crc = 0xffffffff;
+    for (const byte of bytes) crc = crcTable[(crc ^ byte) & 0xff] ^ crc >>> 8;
+    return (crc ^ 0xffffffff) >>> 0;
+  };
+  const u16 = (view, offset, value) => view.setUint16(offset, value, true);
+  const u32 = (view, offset, value) => view.setUint32(offset, value, true);
+
+  function makeZip(files) {
+    const localParts = [];
+    const centralParts = [];
+    let offset = 0;
+    for (const file of files) {
+      const name = encoder.encode(file.name);
+      const data = file.data;
+      const crc = crc32(data);
+      const local = new Uint8Array(30 + name.length);
+      const lv = new DataView(local.buffer);
+      u32(lv, 0, 0x04034b50); u16(lv, 4, 20); u16(lv, 6, 0x0800); u16(lv, 8, 0);
+      u32(lv, 14, crc); u32(lv, 18, data.length); u32(lv, 22, data.length); u16(lv, 26, name.length);
+      local.set(name, 30);
+      localParts.push(local, data);
+
+      const central = new Uint8Array(46 + name.length);
+      const cv = new DataView(central.buffer);
+      u32(cv, 0, 0x02014b50); u16(cv, 4, 20); u16(cv, 6, 20); u16(cv, 8, 0x0800); u16(cv, 10, 0);
+      u32(cv, 16, crc); u32(cv, 20, data.length); u32(cv, 24, data.length); u16(cv, 28, name.length);
+      u32(cv, 42, offset);
+      central.set(name, 46);
+      centralParts.push(central);
+      offset += local.length + data.length;
+    }
+
+    const centralSize = centralParts.reduce((sum, part) => sum + part.length, 0);
+    const end = new Uint8Array(22);
+    const ev = new DataView(end.buffer);
+    u32(ev, 0, 0x06054b50); u16(ev, 8, files.length); u16(ev, 10, files.length);
+    u32(ev, 12, centralSize); u32(ev, 16, offset);
+    return new Blob([...localParts, ...centralParts, end], { type: 'application/zip' });
+  }
+
+  const fileBytes = async file => new Uint8Array(await file.arrayBuffer());
+  const read = name => String(new FormData(form).get(name) || '').trim();
+  const fileInput = name => form.elements.namedItem(name).files;
+  const validHttpUrl = value => {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
+    } catch { return ''; }
+  };
+
+  function makeSite(data, files) {
+    const e = escapeHtml;
+    const services = data.services.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const hours = data.hours.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+    const gallery = files.gallery.map(file => `<figure><img src="${e(file.path)}" alt="${e(data.businessName)} — gallery photo" loading="lazy"></figure>`).join('');
+    const logo = files.logo ? `<img class="logo-img" src="${e(files.logo.path)}" alt="">` : '';
+    const hero = files.heroImage ? `<img class="hero-img" src="${e(files.heroImage.path)}" alt="${e(data.businessName)}">` : '';
+    const video = files.video ? `<video controls preload="metadata" playsinline><source src="${e(files.video.path)}" type="${e(files.video.type || 'video/mp4')}">Your browser does not support video.</video>` : '';
+    const map = data.maps ? `<p><a class="button secondary" href="${e(data.maps)}" target="_blank" rel="noopener noreferrer">Open directions</a></p>` : '';
+    const whatsapp = data.whatsapp ? `<a href="https://wa.me/${e(data.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
+    const metaId = /^\d{5,20}$/.test(data.metaPixelId) ? data.metaPixelId : '';
+    const googleId = /^AW-[A-Za-z0-9]+$/.test(data.googleTagId) ? data.googleTagId : '';
+    const contactEmail = e(data.email);
+    const title = `${data.businessName} | ${data.area}`;
+    const tracking = metaId || googleId ? `
+<aside id="cookie-notice" class="cookie" aria-label="Privacy choices">
+  <p>This site uses optional advertising cookies to measure visits and improve ads.</p>
+  <button type="button" id="allow-cookies">Allow optional cookies</button>
+  <button type="button" class="secondary" id="deny-cookies">No thanks</button>
+</aside>
+<script>
+(() => {
+  const notice = document.getElementById('cookie-notice');
+  function enableTracking() {
+    ${metaId ? `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaId}');fbq('track','PageView');` : ''}
+    ${googleId ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${googleId}');const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${googleId}';document.head.appendChild(s);` : ''}
+  }
+  if (localStorage.getItem('optional-cookies') === 'yes') { enableTracking(); notice.hidden = true; }
+  document.getElementById('allow-cookies').addEventListener('click', () => { localStorage.setItem('optional-cookies','yes'); notice.hidden = true; enableTracking(); });
+  document.getElementById('deny-cookies').addEventListener('click', () => { localStorage.setItem('optional-cookies','no'); notice.hidden = true; });
+  document.querySelectorAll('form[data-lead]').forEach(form => form.addEventListener('submit', () => {
+    if (window.fbq) fbq('track','Lead');
+    if (window.gtag) gtag('event','generate_lead');
+  }));
+})();
+<\/script>` : '';
+    const hourLines = hours.length ? `<ul class="hours">${hours.map(line => `<li>${e(line)}</li>`).join('')}</ul>` : '';
+
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="${e(data.intro.slice(0, 155))}">
+<meta name="theme-color" content="${e(data.accent)}">
+<title>${e(title)}</title>
+<style>
+:root{--ink:#173a32;--paper:#f6f4ee;--accent:${e(data.accent)};--muted:#52665e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(72rem,calc(100% - 2rem));margin:auto}.top{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid #d9e0d9}.nav{min-height:4.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;text-decoration:none}.logo-img{max-width:3rem;max-height:3rem;object-fit:contain}.nav-links{display:flex;gap:1.2rem;align-items:center}.nav-links a{text-decoration:none;font-weight:650}.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem 1.1rem;border:0;border-radius:999px;background:var(--accent);color:#171c18;text-decoration:none;font:700 1rem system-ui;cursor:pointer}.button.secondary,button.secondary{background:transparent;border:1px solid var(--ink);color:var(--ink)}.hero{padding:clamp(3rem,8vw,6.5rem) 0;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}.hero.text-only{grid-template-columns:1fr}.eyebrow{font-weight:750;color:var(--muted)}h1,h2,h3{line-height:1.15}h1{font:600 clamp(2.4rem,6vw,4.7rem)/1.07 Georgia,serif;margin:.5rem 0 1rem;letter-spacing:-.03em}.hero p{font-size:1.1rem;color:#364d43}.hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1.4rem;background:#dfe5dc}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.section{padding:clamp(3rem,7vw,5rem) 0}.section h2{font:600 clamp(2rem,4vw,3rem) Georgia,serif;margin:0 0 1rem}.lede{max-width:48rem;color:#364d43}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1.5rem}.card{padding:1.5rem;background:white;border:1px solid #dfe4dd;border-radius:1rem}.card h3{margin:.2rem 0 .6rem;font:600 1.35rem Georgia,serif}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.gallery figure{margin:0}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1rem;background:#dfe5dc}.video{width:min(100%,48rem);display:block;max-height:36rem;margin:1.5rem auto;border-radius:1rem;background:#10221c}.contact{background:var(--ink);color:var(--paper);padding:3rem 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.contact a{color:inherit}.contact details{font-size:1.05rem}.contact .button.secondary{color:var(--paper);border-color:var(--paper)}.contact form{display:grid;gap:.65rem}.contact label{font-weight:650}.contact input,.contact textarea{width:100%;padding:.75rem;border:1px solid #b8c8bd;border-radius:.5rem;font:inherit}.hours{padding:0;list-style:none}.hours li{padding:.35rem 0;border-bottom:1px solid #587064}.footer{padding:1rem 0;font-size:.9rem}.cookie{position:fixed;z-index:5;left:1rem;right:1rem;bottom:1rem;margin:auto;max-width:48rem;padding:1rem;background:white;color:var(--ink);border:1px solid #bbc9c0;border-radius:1rem;box-shadow:0 8px 32px #0002;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}.cookie p{flex:1 1 100%;margin:0}.cookie[hidden]{display:none}@media(max-width:48rem){.nav{align-items:flex-start;padding:.75rem 0;flex-direction:column}.nav-links{flex-wrap:wrap}.hero{grid-template-columns:1fr;gap:1.5rem}.hero-img{order:-1}.contact-grid{grid-template-columns:1fr}.actions>*{flex:1}}
+</style>
+</head>
+<body>
+<header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#home">${logo}${e(data.businessName)}</a><div class="nav-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="button" href="tel:${e(data.phone.replace(/[^\d+]/g,''))}">Call now</a></nav></header>
+<main id="home">
+<section class="wrap hero${hero ? '' : ' text-only'}"><div><p class="eyebrow">${e(data.area)}</p><h1>${e(data.headline)}</h1><p>${e(data.intro)}</p><div class="actions"><a class="button" href="#contact">Get in touch</a><a class="button secondary" href="mailto:${contactEmail}">Email us</a></div></div>${hero}</section>
+<section class="section"><div class="wrap"><h2 id="services">What we offer</h2><p class="lede">Explore our services and find the right fit for you.</p><div class="cards">${services.map(service => `<article class="card"><h3>${e(service)}</h3><p>Get in touch to learn more about ${e(service.toLowerCase())} and how we can help.</p></article>`).join('')}</div></div></section>
+${gallery ? `<section class="section"><div class="wrap"><h2>Our work</h2><div class="gallery">${gallery}</div></div></section>` : ''}
+${video ? `<section class="section"><div class="wrap"><h2>Meet ${e(data.businessName)}</h2>${video}</div></section>` : ''}
+<section class="section" id="about"><div class="wrap"><h2>About us</h2><p class="lede">${e(data.about || data.intro)}</p></div></section>
+<section class="contact" id="contact"><div class="wrap contact-grid"><div><h2>Visit or contact us</h2><p>${e(data.address || data.area)}</p><p><a href="tel:${e(data.phone.replace(/[^\d+]/g,''))}">${e(data.phone)}</a></p><p><a href="mailto:${contactEmail}">${contactEmail}</a></p>${whatsapp}${hourLines}${map}</div><div><h2>Send us a message</h2><form data-lead action="mailto:${contactEmail}" method="post" enctype="text/plain"><label for="visitor-name">Your name</label><input id="visitor-name" name="name" autocomplete="name" required><label for="visitor-email">Your email</label><input id="visitor-email" name="email" type="email" autocomplete="email" required><label for="visitor-message">How can we help?</label><textarea id="visitor-message" name="message" rows="4" required></textarea><button type="submit">Email us</button><small>Your email app will open to send this message.</small></form></div></div></section>
+</main>
+<footer class="wrap footer">© ${new Date().getFullYear()} ${e(data.businessName)} · ${e(data.area)}</footer>
+${tracking}
+</body>
+</html>`;
+  }
+
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    status.textContent = 'Preparing your website ZIP…';
+    const data = Object.fromEntries(new FormData(form).entries());
+    for (const key of ['businessName','area','headline','intro','services','about','phone','email','whatsapp','address','hours','maps','metaPixelId','googleTagId']) {
+      data[key] = String(data[key] || '').trim();
+    }
+    data.maps = validHttpUrl(data.maps);
+    data.whatsapp = data.whatsapp.replace(/\D/g, '');
+
+    try {
+      const out = [];
+      const media = { logo: null, heroImage: null, gallery: [], video: null };
+      for (const [field, file] of [['logo', fileInput('logo')[0]], ['heroImage', fileInput('heroImage')[0]], ['video', fileInput('video')[0]]]) {
+        if (!file) continue;
+        const path = `assets/${field}-${safeName(file.name)}`;
+        const item = { name: path, data: await fileBytes(file) };
+        out.push(item);
+        media[field] = { path, type: file.type };
+      }
+      for (const [index, file] of Array.from(fileInput('gallery')).entries()) {
+        const path = `assets/gallery-${index + 1}-${safeName(file.name)}`;
+        out.push({ name: path, data: await fileBytes(file) });
+        media.gallery.push({ path });
+      }
+      const page = makeSite(data, media);
+      out.unshift({ name: 'index.html', data: encoder.encode(page) });
+      out.push({ name: 'README.txt', data: encoder.encode(`WEBSITE SETUP\n\n1. Extract this ZIP.\n2. Upload index.html and the assets folder to your web host.\n3. Point your domain at the folder containing index.html.\n\nThe contact form opens the visitor's email app; it does not store or send submissions through a server. Optional ad pixels run only after a visitor accepts optional cookies. Check local privacy and cookie rules before publishing.\n`) });
+      const zip = makeZip(out);
+      const url = URL.createObjectURL(zip);
+      const anchor = document.createElement('a');
+      anchor.href = url;
+      anchor.download = `${safeName(data.businessName.toLowerCase()) || 'my'}-website.zip`;
+      anchor.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      status.textContent = `Done — your website ZIP contains ${out.length} file${out.length === 1 ? '' : 's'}.`;
+    } catch (error) {
+      console.error(error);
+      status.textContent = 'Could not build the ZIP. Check that the selected media files are readable, then try again.';
+    }
+  });
+})();
+</script>
+</body>
+</html>
