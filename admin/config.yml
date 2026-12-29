@@ -6,13 +6,72 @@ media_folder: images
 public_folder: /images
 collections:
   - name: settings
-    label: Settings
+    label: Site content
     files:
       - name: clinic
-        label: Headlines
+        label: Pages, contact details and media
         file: content.json
         fields:
+          - { name: clinic_name, label: Clinic name, widget: string }
+          - { name: phone_display, label: Phone number shown on site, widget: string }
+          - { name: phone_number, label: Phone number for calls and texts, widget: string }
+          - { name: whatsapp_number, label: WhatsApp number (country code and digits), widget: string }
+          - { name: street_address, label: Street address, widget: string }
+          - { name: city_state_zip, label: City, state and ZIP, widget: string }
+          - { name: maps_destination, label: Map destination, widget: string }
+          - { name: hours_summary, label: Short opening-hours text, widget: string }
           - { name: home, label: Home headline, widget: string }
+          - { name: home_intro, label: Home introduction, widget: text }
           - { name: implants, label: Implants headline, widget: string }
+          - { name: implants_intro, label: Implants introduction, widget: text }
           - { name: dentists, label: Dentists headline, widget: string }
           - { name: contact, label: Contact headline, widget: string }
+          - { name: contact_intro, label: Contact introduction, widget: text }
+          - { name: images, label: Photos and images, widget: object, fields:
+              [
+                { name: doctor_with_patient, label: Home hero photo, widget: image },
+                { name: partner_1, label: Partner logo 1, widget: image },
+                { name: partner_2, label: Partner logo 2, widget: image },
+                { name: partner_3, label: Partner logo 3, widget: image },
+                { name: case_1_before, label: Home case 1 before photo, widget: image },
+                { name: case_1_after, label: Home case 1 after photo, widget: image },
+                { name: case_2_before, label: Home case 2 before photo, widget: image },
+                { name: case_2_after, label: Home case 2 after photo, widget: image },
+                { name: case_3_before, label: Home case 3 before photo, widget: image },
+                { name: case_3_after, label: Home case 3 after photo, widget: image },
+                { name: lead_doctor, label: Home doctor photo, widget: image },
+                { name: intro_poster, label: Doctor video poster, widget: image },
+                { name: story_1, label: Patient story 1 poster, widget: image },
+                { name: story_2, label: Patient story 2 poster, widget: image },
+                { name: reception, label: Home reception photo, widget: image },
+                { name: treatment_room, label: Home treatment room photo, widget: image },
+                { name: sterilisation, label: Home sterilisation photo, widget: image },
+                { name: implant_patient_smile, label: Implant page hero photo, widget: image },
+                { name: implant_1_after, label: Implant case 1 after photo, widget: image },
+                { name: implant_1_before, label: Implant case 1 before photo, widget: image },
+                { name: implant_2_after, label: Implant case 2 after photo, widget: image },
+                { name: implant_2_before, label: Implant case 2 before photo, widget: image },
+                { name: implant_3_after, label: Implant case 3 after photo, widget: image },
+                { name: implant_3_before, label: Implant case 3 before photo, widget: image },
+                { name: dr_portrait, label: Dentist portrait, widget: image },
+                { name: team_group, label: Team group photo, widget: image },
+                { name: team_1, label: Team member photo 1, widget: image },
+                { name: team_2, label: Team member photo 2, widget: image },
+                { name: team_3, label: Team member photo 3, widget: image },
+                { name: clinic_reception, label: Clinic reception photo, widget: image },
+                { name: clinic_lounge, label: Clinic lounge photo, widget: image },
+                { name: clinic_suite, label: Clinic treatment suite photo, widget: image },
+                { name: clinic_sterilisation, label: Clinic sterilisation photo, widget: image }
+              ] }
+          - { name: videos, label: Videos, widget: object, fields:
+              [
+                { name: doctor_intro, label: Doctor introduction video, widget: file, media_folder: videos, public_folder: /videos },
+                { name: story_1, label: Patient story video 1, widget: file, media_folder: videos, public_folder: /videos },
+                { name: story_2, label: Patient story video 2, widget: file, media_folder: videos, public_folder: /videos }
+              ] }
+          - { name: captions, label: Video captions (VTT files), widget: object, fields:
+              [
+                { name: doctor_intro, label: Doctor introduction captions, widget: file, media_folder: videos, public_folder: /videos },
+                { name: story_1, label: Patient story 1 captions, widget: file, media_folder: videos, public_folder: /videos },
+                { name: story_2, label: Patient story 2 captions, widget: file, media_folder: videos, public_folder: /videos }
+              ] }
