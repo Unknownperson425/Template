@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Prepare your clinic website</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202923;background:#f7f4ed;line-height:1.5}
+    *{box-sizing:border-box}
+    body{margin:0;padding:2rem 1rem}
+    main{max-width:54rem;margin:auto;padding:clamp(1.25rem,5vw,3rem);background:#fff;border:1px solid #e4e0d8;border-radius:1rem}
+    h1,h2{line-height:1.2}
+    h1{font-size:clamp(1.8rem,5vw,2.7rem)}
+    .intro,.hint{color:#555f58}
+    fieldset{margin:1.5rem 0;padding:1.25rem;border:1px solid #d8ddd8;border-radius:.75rem}
+    legend{padding:0 .4rem;font-weight:750}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+    label{display:grid;gap:.35rem;font-weight:650}
+    input{min-width:0;width:100%;min-height:2.8rem;padding:.65rem;border:1px solid #aeb8b0;border-radius:.45rem;font:inherit}
+    input[type=file]{padding:.45rem;background:#fff}
+    details{margin:.8rem 0;border:1px solid #e1e5e1;border-radius:.5rem;padding:.75rem}
+    summary{cursor:pointer;font-weight:700}
+    .asset-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin-top:1rem}
+    .asset-list label{font-size:.9rem;font-weight:550;overflow-wrap:anywhere}
+    button{min-height:3rem;padding:.75rem 1.2rem;border:0;border-radius:99px;background:#c26d53;color:#18181b;font:inherit;font-weight:750;cursor:pointer}
+    button:disabled{opacity:.6;cursor:wait}
+    #status{min-height:1.5rem;margin-top:1rem}
+    #status[data-kind=error]{color:#a32222}
+    #status[data-kind=success]{color:#17643b}
+    @media(max-width:38rem){.grid,.asset-list{grid-template-columns:1fr}}
+  </style>
+  <script src="/customize.js" defer></script>
+</head>
+<body>
+<main>
+  <h1>Make your clinic website</h1>
+  <p class="intro">Enter your clinic details, add the photos and videos you want, then download a website ZIP ready to upload to Cloudflare Pages. Your files stay in this browser; this tool does not upload them to us.</p>
+  <form id="site-form">
+    <fieldset>
+      <legend>Clinic details</legend>
+      <div class="grid">
+        <label>Clinic name<input name="clinic_name" required autocomplete="organization" value="Your Clinic Name"></label>
+        <label>City<input name="city" required autocomplete="address-level2" value="Your City"></label>
+        <label>Dentist name (without “Dr.”)<input name="dentist_name" required value="[Name]"></label>
+        <label>Phone shown on site<input name="phone_display" required value="(000) 000-0000"></label>
+        <label>Phone for calls/texts, international format<input name="phone_number" required value="+10000000000" placeholder="+919876543210"></label>
+        <label>WhatsApp number (country code and digits)<input name="whatsapp_number" required value="10000000000" placeholder="919876543210"></label>
+        <label>Street address<input name="street_address" required value="[Street address]"></label>
+        <label>City, state and postal code<input name="city_state_zip" required value="[City, State, ZIP]"></label>
+        <label>Opening-hours summary<input name="hours" required value="[Days]: [opening time] to [closing time]"></label>
+        <label>Booking URL<input name="booking_url" type="url" required placeholder="https://your-booking-page.example"></label>
+      </div>
+      <p class="hint">Use the full phone number with country code. The WhatsApp field should contain digits only. Replace every sample value before publishing.</p>
+    </fieldset>
+    <fieldset>
+      <legend>Replace photos</legend>
+      <p class="hint">Upload only images you own or have permission to publish. Patient result photos require patient consent. Leave a field empty to remove that image spot from the generated site.</p>
+      <div id="image-fields" class="asset-list">Loading image slots…</div>
+    </fieldset>
+    <fieldset>
+      <legend>Replace videos and captions (optional)</legend>
+      <div id="video-fields" class="asset-list">Loading video slots…</div>
+    </fieldset>
+    <button id="generate" type="submit">Build and download my website ZIP</button>
+    <p id="status" role="status" aria-live="polite"></p>
+  </form>
+</main>
+</body>
+</html>
