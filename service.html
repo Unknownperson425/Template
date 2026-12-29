@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dental Implants in Your City | Your Clinic Name</title>
+<meta name="description" content="Long-lasting, natural-looking dental implants in Your City, with clear pricing and gentle care. Check if you’re a candidate.">
+<style>
+  :root{--sand:#faf7f2;--forest:#1e3a2f;--terra:#c26d53;--char:#18181b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--forest);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--char);outline-offset:2px}
+.site{position:sticky;top:0;z-index:5;background:var(--sand)}
+.top{background:var(--forest);color:var(--sand);font-size:.85rem;text-align:center;padding:.4rem 1rem}
+.bar{max-width:76rem;margin:auto;padding:.75rem 1.25rem;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo nav actions";align-items:center;gap:.5rem 1.5rem;border-bottom:1px solid #e6ded2}
+.logo{grid-area:logo;font:600 1.35rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+nav{grid-area:nav;display:flex;justify-content:center;gap:2rem}
+nav a{padding:.6rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.actions{grid-area:actions;display:flex;align-items:center;gap:.6rem}
+.actions a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 1.1rem;border:1px solid var(--forest);border-radius:99px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.actions .book{background:var(--terra);border-color:var(--terra);color:var(--char)}
+.actions .book:hover{filter:brightness(1.08)}
+@media (max-width:62rem){
+ .bar{grid-template-columns:1fr;grid-template-areas:"logo" "actions" "nav";justify-items:center}
+ .actions{width:100%}
+ .actions a{flex:1;padding:0 .5rem}
+ nav a{padding:.25rem 0}
+}
+.t-hero{max-width:76rem;margin:auto;padding:clamp(2.5rem,7vw,6rem) 1.25rem;display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+h1{font:600 clamp(2rem,5vw,3.4rem)/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+ul{list-style:none;margin:1.75rem 0 2rem}
+li{padding:.4rem 0 .4rem 1.75rem;position:relative}
+li::before{content:"✓";position:absolute;left:0;font-weight:700}
+.cta{display:inline-block;padding:1rem 1.75rem;border-radius:99px;background:var(--terra);color:var(--char);font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:999px 999px 16px 16px;background:#dfe5dc}
+@media (max-width:52rem){.t-hero{grid-template-columns:1fr;gap:2.5rem}}
+.fit{max-width:52rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.fit h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.fit ul{display:grid;gap:.75rem;margin:2rem 0 1.5rem;text-align:left}
+.fit li{background:#fff;border:1px solid #e6ded2;border-radius:12px;padding:1.1rem 1.25rem 1.1rem 3.25rem}
+.fit li::before{left:1.25rem;top:1.1rem;color:var(--forest)}
+.fit p{margin-bottom:1.5rem}
+.comfort{background:var(--forest);color:var(--sand);padding:clamp(3rem,7vw,5rem) 1.25rem}
+.comfort>div{max-width:76rem;margin:auto;text-align:center}
+.comfort h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin-bottom:.75rem}
+.comfort ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem;margin:2.5rem 0 0;text-align:left}
+.comfort li{padding:1.5rem 0 0;border-top:1px solid #6f8a7d}
+.comfort li::before{content:none}
+.comfort h3{margin-bottom:.5rem}
+.comfort{background:var(--forest);color:var(--sand);padding:clamp(3rem,7vw,5rem) 1.25rem}
+.comfort>div{max-width:76rem;margin:auto;text-align:center}
+.comfort h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin-bottom:.75rem}
+.comfort ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:2rem;margin:2.5rem 0 0;text-align:left}
+.comfort li{padding:1.5rem 0 0;border-top:1px solid #6f8a7d}
+.comfort li::before{content:none}
+.comfort h3{margin-bottom:.5rem}
+.cases{max-width:76rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.cases h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.cases ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:1.5rem;margin:2rem 0 1.5rem}
+.cases li{padding:0 0 1.25rem;background:#fff;border:1px solid #e6ded2;border-radius:12px;overflow:hidden}
+.cases li::before{content:none}
+.compare{--pos:50%;position:relative;margin-bottom:1rem}
+.compare img{aspect-ratio:4/3;border-radius:0}
+.compare .before{position:absolute;inset:0;height:100%;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare input{position:absolute;left:0;bottom:.5rem;width:100%;height:44px;accent-color:var(--terra);cursor:ew-resize}
+.cases h3,.cases li p{padding:0 1rem}
+.price{max-width:44rem;margin:clamp(3rem,7vw,5rem) auto;width:calc(100% - 2.5rem);padding:2.5rem 1.5rem;background:#fff;border:1px solid #d9d0c2;border-radius:20px;text-align:center}
+.badge{display:inline-block;padding:.4rem 1rem;border-radius:99px;background:var(--terra);color:var(--char);font-weight:700;font-size:.9rem}
+.price h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin:1.25rem 0}
+.amount{font-size:1.15rem}
+.amount strong{display:block;font-size:2.2rem}
+.price p{margin-bottom:1.25rem}
+.price .terms{font-size:.8rem;margin:1.25rem 0 0}
+.timeline{max-width:76rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.timeline h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.timeline ol{list-style:none;counter-reset:stage;display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin:2rem 0 1.5rem}
+.timeline li{counter-increment:stage;background:#fff;border:1px solid #e6ded2;border-radius:12px;padding:1.5rem}
+.timeline li::before{content:counter(stage);position:static;display:grid;place-items:center;width:3rem;height:3rem;margin:0 auto 1rem;border-radius:50%;background:var(--forest);color:var(--sand);font-weight:700}
+.timeline h3{margin-bottom:.5rem}
+@media (max-width:52rem){.timeline ol{grid-template-columns:1fr}}
+.faq{max-width:48rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem}
+.faq h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin-bottom:1.5rem}
+.faq details{border-bottom:1px solid #d9d0c2}
+.faq summary{cursor:pointer;padding:1.1rem 0;font-weight:700}
+.faq summary:focus-visible{outline:3px solid var(--forest)}
+.faq details p{padding-bottom:1.1rem}
+.end{background:var(--forest);color:var(--sand);padding:3.5rem 1.25rem 1.5rem}
+.end-grid{max-width:76rem;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.5rem}
+.end h2{font:600 1.5rem "Iowan Old Style",Palatino,Georgia,serif;margin-bottom:.75rem}
+.end address{font-style:normal;margin-bottom:.75rem}
+.end a{color:inherit;display:inline-block;padding:.6rem 0}
+.end iframe{display:block;width:100%;height:18rem;border:0;border-radius:12px;margin-top:1rem}
+.end form{display:grid;gap:.5rem;align-content:start;background:#fff;color:var(--forest);padding:1.75rem;border-radius:16px}
+.end input,.end button{font:inherit;width:100%;min-height:48px;border-radius:8px;border:1px solid #7d8a83;padding:0 .8rem}
+.end button{margin-top:.75rem;border:0;background:var(--terra);color:var(--char);font-weight:700;cursor:pointer}
+.legal{max-width:76rem;margin:2rem auto 0;font-size:.85rem}
+.dock{display:none}
+@media (max-width:48rem){
+ body{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+ .dock{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid #e6ded2}
+ .dock a{display:grid;place-items:center;min-height:48px;border:1px solid var(--forest);border-radius:99px;color:var(--forest);font-weight:700;text-decoration:none}
+ .dock a:last-child{background:var(--terra);border-color:var(--terra);color:var(--char)}
+ .site{position:static}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <p class="top">Gentle, unhurried care for nervous patients</p>
+  <div class="bar">
+    <a class="logo" href="/">Your Clinic Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="service.html">Services</a>
+      <a href="doc.html">Our dentists</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+    <div class="actions">
+      <a href="tel:+10000000000" aria-label="Call (000) 000-0000">Call us</a>
+      <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+      <a class="book" href="/book">Book Appointment</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="t-hero" aria-labelledby="t-title">
+    <div>
+      <h1 id="t-title">Long-Lasting, Natural-Looking Dental Implants Without the Hospital Stress</h1>
+      <ul>
+        <li>Fixed in place, so no removing them at night</li>
+        <li>Shaped and shade-matched to suit your smile</li>
+        <li>A written treatment plan and estimate before we start</li>
+      </ul>
+      <a class="cta" href="/book?treatment=implants">Check Your Candidacy</a>
+    </div>
+    <img src="/images/implant-patient-smile.webp" alt="Our implant patient smiling" width="800" height="1000" fetchpriority="high">
+  </section>
+  <section class="fit" aria-labelledby="fit-title">
+  <h2 id="fit-title">Is this right for you?</h2>
+  <ul>
+    <li>Tired of hiding your smile in photos?</li>
+    <li>Struggling to chew your favourite foods?</li>
+    <li>Does your denture slip when you talk or eat?</li>
+    <li>Living with a gap from a missing tooth?</li>
+    <li>Have a damaged tooth that may need to come out?</li>
+  </ul>
+  <p>If any of these sound familiar, an examination can show whether implants suit you.</p>
+  <a class="cta" href="/book?treatment=implants">Check Your Candidacy</a>
+</section>
+<section class="comfort" aria-labelledby="comfort-title">
+  <div>
+    <h2 id="comfort-title">Comfort comes first</h2>
+    <p>Careful planning and gentle techniques help you feel at ease.</p>
+    <ul>
+      <li>
+        <h3>3D CBCT scanning</h3>
+        <p>A 3D view of your jawbone and nerves helps plan where each implant goes.</p>
+      </li>
+      <li>
+        <h3>Laser dentistry</h3>
+        <p>For some gum procedures, a laser can mean less bleeding and discomfort.</p>
+      </li>
+      <li>
+        <h3>Sedation options</h3>
+        <p>If you’re anxious, ask whether sedation is suitable. Your medical history is checked first.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="comfort" aria-labelledby="comfort-title">
+  <div>
+    <h2 id="comfort-title">Comfort comes first</h2>
+    <p>Careful planning and gentle techniques help you feel at ease.</p>
+    <ul>
+      <li>
+        <h3>3D CBCT scanning</h3>
+        <p>A 3D view of your jawbone and nerves helps plan where each implant goes.</p>
+      </li>
+      <li>
+        <h3>Laser dentistry</h3>
+        <p>For some gum procedures, a laser can mean less bleeding and discomfort.</p>
+      </li>
+      <li>
+        <h3>Sedation options</h3>
+        <p>If you’re anxious, ask whether sedation is suitable. Your medical history is checked first.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+<section class="cases" aria-labelledby="cases-title">
+  <h2 id="cases-title">Real implant results</h2>
+  <ul>
+    <li>
+      <div class="compare">
+        <img src="/images/implant-1-after.webp" alt="Patient one after implant treatment" width="800" height="600" loading="lazy">
+        <img class="before" src="/images/implant-1-before.webp" alt="Patient one before implant treatment" width="800" height="600" loading="lazy">
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after for case 1" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+      </div>
+      <h3>Single implant: [timeline]</h3>
+      <p>[One sentence about this patient’s real story.]</p>
+    </li>
+    <li>
+      <div class="compare">
+        <img src="/images/implant-2-after.webp" alt="Patient two after implant treatment" width="800" height="600" loading="lazy">
+        <img class="before" src="/images/implant-2-before.webp" alt="Patient two before implant treatment" width="800" height="600" loading="lazy">
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after for case 2" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+      </div>
+      <h3>Implant bridge: [timeline]</h3>
+      <p>[One sentence about this patient’s real story.]</p>
+    </li>
+    <li>
+      <div class="compare">
+        <img src="/images/implant-3-after.webp" alt="Patient three after implant treatment" width="800" height="600" loading="lazy">
+        <img class="before" src="/images/implant-3-before.webp" alt="Patient three before implant treatment" width="800" height="600" loading="lazy">
+        <input type="range" min="0" max="100" value="50" aria-label="Compare before and after for case 3" oninput="this.parentNode.style.setProperty('--pos',this.value+'%')">
+      </div>
+      <h3>Full-arch implants: [timeline]</h3>
+      <p>[One sentence about this patient’s real story.]</p>
+    </li>
+  </ul>
+  <p>Drag to compare: before is on the left. Results vary. Shared with patient consent.</p>
+</section>
+<section class="price" aria-labelledby="price-title">
+  <span class="badge">Free 3D scan and consultation</span>
+  <h2 id="price-title">Clear pricing, flexible payments</h2>
+  <p class="amount">Starting at <strong>$[amount]/mo</strong> with [rate]% APR*</p>
+  <p>PPO plans we accept: [Plan One], [Plan Two], [Plan Three]. Cover varies by policy.</p>
+  <a class="cta" href="/book?treatment=implants">Book your free consultation</a>
+  <p class="terms">*Subject to credit approval. [Term length, down payment, total price, fees and lender.] Free offer conditions: [who qualifies and what’s included].</p>
+</section>
+<section class="timeline" aria-labelledby="timeline-title">
+  <h2 id="timeline-title">Your implant journey</h2>
+  <ol>
+    <li>
+      <h3>Stage 1: 3D scan and custom plan</h3>
+      <p>We scan your jaw, check suitability and give you a written plan.</p>
+    </li>
+    <li>
+      <h3>Stage 2: Gentle implant placement</h3>
+      <p>The implant is placed with local anaesthetic, then given time to heal.</p>
+    </li>
+    <li>
+      <h3>Stage 3: Final smile reveal</h3>
+      <p>Once healing is complete, your custom tooth is fitted and checked.</p>
+    </li>
+  </ol>
+  <p>Healing often takes a few months, and some patients need extra visits.</p>
+</section>
+<section class="faq" aria-labelledby="faq-title">
+  <h2 id="faq-title">Dental implant questions</h2>
+  <details name="faq">
+    <summary>How long do implants last?</summary>
+    <p>With good cleaning and regular check-ups, implants often last 10 years or more. The crown on top may need replacing sooner.</p>
+  </details>
+  <details name="faq">
+    <summary>Will I be awake?</summary>
+    <p>Usually yes, with local anaesthetic to numb the area. If you’re anxious, ask whether sedation is suitable for you.</p>
+  </details>
+  <details name="faq">
+    <summary>What is recovery like?</summary>
+    <p>Some swelling and soreness are common for a few days. The bone then takes a few months to heal around the implant.</p>
+  </details>
+  <details name="faq">
+    <summary>Am I a candidate?</summary>
+    <p>It depends on your gum health, jawbone, medical history and habits such as smoking. An examination and scan will tell.</p>
+  </details>
+  <details name="faq">
+    <summary>How much do implants cost?</summary>
+    <p>It depends on how many teeth you’re replacing and whether you need extra work such as bone grafting. You’ll get a written estimate first.</p>
+  </details>
+</section>
+</main>
+<footer class="end">
+  <div class="end-grid">
+    <div>
+      <h2>Visit us</h2>
+      <address>[Street address]<br>[City, State, ZIP]</address>
+      <p>[Days]: [opening time] to [closing time]</p>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Your+Clinic+Name+Your+City" rel="noopener">Get directions</a>
+      <iframe src="https://www.google.com/maps?q=Your+Clinic+Name+Your+City&output=embed" title="Map to our clinic" loading="lazy"></iframe>
+    </div>
+    <form action="/book" method="post">
+      <h2>Ask about implants</h2>
+      <input type="hidden" name="treatment" value="implants">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">Phone</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+      <button type="submit">Request appointment</button>
+    </form>
+  </div>
+  <p class="legal">© 2027 Your Clinic Name. <a href="/privacy">Privacy policy</a></p>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a href="tel:+10000000000">Call</a>
+  <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+  <a href="/book?treatment=implants">Book</a>
+</nav>
+<script src="/cms.js" defer></script>
+</body>
+</html>

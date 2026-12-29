@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meet Dr. [Name] | Dentist in Your City | Your Clinic Name</title>
+<meta name="description" content="Meet Dr. [Name] of Your Clinic Name in Your City. Comfort-focused, careful and judgment-free dentistry.">
+<style>
+:root{--sand:#faf7f2;--forest:#1e3a2f;--terra:#c26d53;--char:#18181b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--forest);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--char);outline-offset:2px}
+.site{position:sticky;top:0;z-index:5;background:var(--sand)}
+.top{background:var(--forest);color:var(--sand);font-size:.85rem;text-align:center;padding:.4rem 1rem}
+.bar{max-width:76rem;margin:auto;padding:.75rem 1.25rem;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo nav actions";align-items:center;gap:.5rem 1.5rem;border-bottom:1px solid #e6ded2}
+.logo{grid-area:logo;font:600 1.35rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+nav{grid-area:nav;display:flex;justify-content:center;gap:2rem}
+nav a{padding:.6rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.actions{grid-area:actions;display:flex;align-items:center;gap:.6rem}
+.actions a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 1.1rem;border:1px solid var(--forest);border-radius:99px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.actions .book{background:var(--terra);border-color:var(--terra);color:var(--char)}
+.actions .book:hover{filter:brightness(1.08)}
+@media (max-width:62rem){
+ .bar{grid-template-columns:1fr;grid-template-areas:"logo" "actions" "nav";justify-items:center}
+ .actions{width:100%}
+ .actions a{flex:1;padding:0 .5rem}
+ nav a{padding:.25rem 0}
+}
+.doc-hero{display:grid;grid-template-columns:1fr 1fr;min-height:40rem}
+.portrait{position:relative;background:#dfe5dc}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bio{align-self:center;max-width:38rem;padding:clamp(2.5rem,6vw,6rem) clamp(1.25rem,5vw,4.5rem)}
+.kicker{font-weight:700;padding-bottom:1rem;margin-bottom:1.5rem;border-bottom:2px solid var(--terra)}
+h1{font:600 clamp(2rem,4vw,3.2rem)/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.bio>p:not(.kicker){margin:1.5rem 0 2rem;font-size:1.1rem}
+.cta{display:inline-block;padding:1rem 1.75rem;border-radius:99px;background:var(--terra);color:var(--char);font-weight:700;text-decoration:none}
+.cta:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+@media (max-width:52rem){
+ .doc-hero{grid-template-columns:1fr;min-height:0}
+ .portrait{aspect-ratio:4/5}
+}
+.why{background:var(--forest);color:var(--sand);padding:clamp(3rem,7vw,6rem) 1.25rem}
+.why figure{max-width:52rem;margin:auto;padding:clamp(1.75rem,5vw,3.5rem);border:1px solid var(--terra);border-radius:20px;text-align:center}
+.why h2{font-size:1.1rem;margin-bottom:1.5rem}
+.why blockquote{font:400 clamp(1.2rem,2.5vw,1.6rem)/1.6 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.why blockquote p+p{margin-top:1rem}
+.why figcaption{margin-top:1.5rem;font-weight:700}
+.creds{max-width:76rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.creds h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.creds ul{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);margin-top:2rem;border-block:1px solid #d9d0c2}
+.creds li{padding:1.75rem 1rem}
+.creds li+li{border-left:1px solid #d9d0c2}
+.creds strong{display:block;margin-bottom:.4rem;font:600 1.35rem "Iowan Old Style",Palatino,Georgia,serif}
+@media (max-width:52rem){
+ .creds ul{grid-template-columns:1fr 1fr}
+ .creds li:nth-child(3){border-left:0}
+ .creds li:nth-child(n+3){border-top:1px solid #d9d0c2}
+}
+.expect{max-width:76rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.expect h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.expect ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1.25rem;margin:2rem 0 2.5rem}
+.expect li{background:#fff;border:1px solid #e6ded2;border-radius:16px;padding:2rem 1.5rem}
+.expect svg{width:2.75rem;height:2.75rem;fill:none;stroke:var(--forest);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:1rem}
+.expect h3{margin-bottom:.5rem}
+.crew{max-width:64rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.crew h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.crew img{display:block;width:100%;height:auto;object-fit:cover;background:#dfe5dc}
+.crew .group{aspect-ratio:16/9;border-radius:20px;margin:2rem 0}
+.crew ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:2rem}
+.crew li img{aspect-ratio:1;border-radius:50%;max-width:14rem;margin:0 auto 1rem}
+.role{font-weight:700;margin-bottom:.4rem}
+.said{max-width:76rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.said h2{font:600 clamp(1.7rem,4vw,2.4rem)/1.2 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.said ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr));gap:1.25rem;margin:2rem 0 1.5rem;text-align:left}
+.said li{display:flex;flex-direction:column;gap:1rem;background:#fff;border:1px solid #e6ded2;border-radius:16px;padding:1.5rem}
+.stars{color:#9a4a33;font-size:1.2rem;letter-spacing:.1em}
+.who{margin-top:auto;font-weight:700;font-size:.9rem}
+.said a{color:inherit;font-weight:700}
+.end{background:var(--forest);color:var(--sand);padding:3.5rem 1.25rem 1.5rem}
+.end-grid{max-width:76rem;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:2.5rem}
+.end h2{font:600 1.5rem "Iowan Old Style",Palatino,Georgia,serif;margin-bottom:.75rem}
+.end address{font-style:normal;margin-bottom:.75rem}
+.end a{color:inherit;display:inline-block;padding:.6rem 0}
+.end iframe{display:block;width:100%;height:18rem;border:0;border-radius:12px;margin-top:1rem}
+.end form{display:grid;gap:.5rem;align-content:start;background:#fff;color:var(--forest);padding:1.75rem;border-radius:16px}
+.end input,.end button{font:inherit;width:100%;min-height:48px;border-radius:8px;border:1px solid #7d8a83;padding:0 .8rem}
+.end button{margin-top:.75rem;border:0;background:var(--terra);color:var(--char);font-weight:700;cursor:pointer}
+.legal{max-width:76rem;margin:2rem auto 0;font-size:.85rem}
+.dock{display:none}
+@media (max-width:48rem){
+ body{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+ .dock{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid #e6ded2}
+ .dock a{display:grid;place-items:center;min-height:48px;border:1px solid var(--forest);border-radius:99px;color:var(--forest);font-weight:700;text-decoration:none}
+ .dock a:last-child{background:var(--terra);border-color:var(--terra);color:var(--char)}
+ .site{position:static}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <p class="top">Gentle, unhurried care for nervous patients</p>
+  <div class="bar">
+    <a class="logo" href="/">Your Clinic Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="service.html">Services</a>
+      <a href="doc.html">Our dentists</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+    <div class="actions">
+      <a href="tel:+10000000000" aria-label="Call (000) 000-0000">Call us</a>
+      <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+      <a class="book" href="/book">Book Appointment</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="doc-hero" aria-labelledby="doc-title">
+    <div class="portrait">
+      <img src="/images/dr-portrait.webp" alt="Dr. [Name] in the clinic" width="900" height="1125" fetchpriority="high">
+    </div>
+    <div class="bio">
+      <p class="kicker">[DDS / DMD / BDS, MDS] · [Speciality]</p>
+      <h1 id="doc-title">Meet Dr. [Name]: Dentistry Built Around Comfort, Precision, and Zero Judgment.</h1>
+      <p>“It doesn’t matter how long it’s been since your last visit. We start by listening, then decide the next step together.”</p>
+      <a class="cta" href="/book?dentist=name">Book With Dr. [Name]</a>
+    </div>
+  </section>
+  <section class="why" aria-labelledby="why-title">
+  <figure>
+    <h2 id="why-title">Why I practice this way</h2>
+    <blockquote>
+      <p>“[The moment or experience that made me want a calmer kind of dental clinic.]</p>
+      <p>I wanted this to feel less like a hospital and more like a place where you can breathe. If it’s been years since your last visit, you won’t get a lecture from me. We’ll start where you are.”</p>
+    </blockquote>
+    <figcaption>Dr. [Name]</figcaption>
+  </figure>
+</section>
+<section class="creds" aria-labelledby="creds-title">
+  <h2 id="creds-title">Training and experience</h2>
+  <ul>
+    <li><strong>Dental school</strong>[Degree, university, year]</li>
+    <li><strong>Fellowships</strong>[Implant or cosmetic fellowship, awarding body]</li>
+    <li><strong>Invisalign provider</strong>[Current tier, if any]</li>
+    <li><strong>[Number]+</strong>Implants placed</li>
+  </ul>
+</section>
+<section class="expect" aria-labelledby="expect-title">
+  <h2 id="expect-title">What to expect in my chair</h2>
+  <ul>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-5-8-11a4.5 4.5 0 0 1 8-3 4.5 4.5 0 0 1 8 3c0 6-8 11-8 11z"/></svg>
+      <h3>No lectures</h3>
+      <p>Zero guilt about how long it’s been. We focus on what helps you now.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg>
+      <h3>Clear numbers</h3>
+      <p>You get a written estimate before treatment. If the plan needs to change, we talk about it first.</p>
+    </li>
+    <li>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12V5a1.5 1.5 0 0 1 3 0v5V4a1.5 1.5 0 0 1 3 0v6V6a1.5 1.5 0 0 1 3 0v8c0 4-2 7-6 7-3 0-4-2-7-7 0-2 2-2 4 1"/></svg>
+      <h3>You’re in control</h3>
+      <p>Raise your hand at any time and we’ll pause.</p>
+    </li>
+  </ul>
+  <a class="cta" href="/book?dentist=name">Book With Dr. [Name]</a>
+</section>
+<section class="crew" aria-labelledby="crew-title">
+  <h2 id="crew-title">Meet the care team</h2>
+  <p>The familiar faces who’ll look after you from hello to goodbye.</p>
+  <img class="group" src="/images/team-group.webp" alt="Our care team together at the clinic" width="1200" height="675" loading="lazy">
+  <ul>
+    <li>
+      <img src="/images/team-1.webp" alt="[First name], dental hygienist" width="400" height="400" loading="lazy">
+      <h3>[First name]</h3>
+      <p class="role">Dental hygienist</p>
+      <p>[Fun detail, such as a favourite weekend hobby.]</p>
+    </li>
+    <li>
+      <img src="/images/team-2.webp" alt="[First name], dental hygienist" width="400" height="400" loading="lazy">
+      <h3>[First name]</h3>
+      <p class="role">Dental hygienist</p>
+      <p>[Fun detail, such as a pet or a comfort food.]</p>
+    </li>
+    <li>
+      <img src="/images/team-3.webp" alt="[First name], patient coordinator" width="400" height="400" loading="lazy">
+      <h3>[First name]</h3>
+      <p class="role">Patient coordinator</p>
+      <p>[Fun detail, such as the music they love.]</p>
+    </li>
+  </ul>
+</section>
+<section class="said" aria-labelledby="said-title">
+  <h2 id="said-title">What patients say about Dr. [Name]</h2>
+  <ul>
+    <li>
+      <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+      <blockquote>“[Paste a real review that mentions the doctor.]”</blockquote>
+      <p class="who">[Reviewer name], Google review</p>
+    </li>
+    <li>
+      <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+      <blockquote>“[Paste a second real review.]”</blockquote>
+      <p class="who">[Reviewer name], Google review</p>
+    </li>
+    <li>
+      <p class="stars" role="img" aria-label="5 out of 5 stars">★★★★★</p>
+      <blockquote>“[Paste a third real review.]”</blockquote>
+      <p class="who">[Reviewer name], Google review</p>
+    </li>
+  </ul>
+  <p>Selected reviews. <a href="https://search.google.com/local/reviews?placeid=YOUR_PLACE_ID" rel="noopener">Read all our Google reviews</a></p>
+</section>
+</main>
+<footer class="end">
+  <div class="end-grid">
+    <div>
+      <h2>Visit us</h2>
+      <address>[Street address]<br>[City, State, ZIP]</address>
+      <p>[Days]: [opening time] to [closing time]</p>
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Your+Clinic+Name+Your+City" rel="noopener">Get directions</a>
+      <iframe src="https://www.google.com/maps?q=Your+Clinic+Name+Your+City&output=embed" title="Map to our clinic" loading="lazy"></iframe>
+    </div>
+    <form action="/book" method="post">
+      <h2>Ask about implants</h2>
+      <input type="hidden" name="treatment" value="implants">
+      <label for="f-name">Name</label>
+      <input id="f-name" name="name" autocomplete="name" required>
+      <label for="f-phone">Phone</label>
+      <input id="f-phone" name="phone" type="tel" autocomplete="tel" required>
+      <button type="submit">Request appointment</button>
+    </form>
+  </div>
+  <p class="legal">© 2027 Your Clinic Name. <a href="/privacy">Privacy policy</a></p>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a href="tel:+10000000000">Call</a>
+  <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+  <a href="/book?treatment=implants">Book</a>
+</nav>
+<script src="/cms.js" defer></script>
+</body>
+</html>

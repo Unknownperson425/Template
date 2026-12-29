@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visit Us | Dentist in Your City | Your Clinic Name</title>
+<meta name="description" content="Call, message or book online with Your Clinic Name in Your City.">
+<style>
+:root{--sand:#faf7f2;--forest:#1e3a2f;--terra:#c26d53;--char:#18181b}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--sand);color:var(--forest);line-height:1.5}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--char);outline-offset:2px}
+.site{position:sticky;top:0;z-index:5;background:var(--sand)}
+.top{background:var(--forest);color:var(--sand);font-size:.85rem;text-align:center;padding:.4rem 1rem}
+.bar{max-width:76rem;margin:auto;padding:.75rem 1.25rem;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"logo nav actions";align-items:center;gap:.5rem 1.5rem;border-bottom:1px solid #e6ded2}
+.logo{grid-area:logo;font:600 1.35rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+nav{grid-area:nav;display:flex;justify-content:center;gap:2rem}
+nav a{padding:.6rem 0}
+nav a:hover{text-decoration:underline;text-underline-offset:6px}
+.actions{grid-area:actions;display:flex;align-items:center;gap:.6rem}
+.actions a{min-height:44px;display:flex;align-items:center;justify-content:center;padding:0 1.1rem;border:1px solid var(--forest);border-radius:99px;font-weight:600;font-size:.92rem;white-space:nowrap}
+.actions .book{background:var(--terra);border-color:var(--terra);color:var(--char)}
+.actions .book:hover{filter:brightness(1.08)}
+@media (max-width:62rem){
+ .bar{grid-template-columns:1fr;grid-template-areas:"logo" "actions" "nav";justify-items:center}
+ .actions{width:100%}
+ .actions a{flex:1;padding:0 .5rem}
+ nav a{padding:.25rem 0}
+}
+.reach{max-width:56rem;margin:auto;padding:clamp(2.5rem,6vw,5rem) 1.25rem;text-align:center}
+h1{font:600 clamp(2rem,5vw,3.2rem)/1.15 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.reach>p{margin-top:1rem;font-size:1.1rem}
+.quick{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem;margin:2rem 0}
+.quick a{display:grid;place-items:center;min-height:56px;border-radius:99px;background:var(--terra);color:var(--char);font-weight:700;text-decoration:none}
+a:focus-visible{outline:3px solid var(--forest);outline-offset:3px}
+.calendar{display:block;width:100%;height:44rem;border:1px solid #e6ded2;border-radius:16px;background:#fff}
+.fallback{display:inline-block;margin-top:1rem;padding:.6rem 0;color:inherit;font-weight:700}
+.arrive{max-width:76rem;margin:auto;padding:clamp(2rem,5vw,4rem) 1.25rem;display:grid;grid-template-columns:1.4fr 1fr;gap:1.25rem}
+.arrive iframe{width:100%;height:100%;min-height:22rem;border:0;border-radius:16px;filter:grayscale(.7) sepia(.15)}
+.card{background:#fff;border:1px solid #e6ded2;border-radius:16px;padding:2rem}
+.arrive h2{font:600 1.8rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;margin-bottom:1rem}
+.arrive address{font-style:normal}
+.arrive h3{margin:1.25rem 0 .25rem}
+.maps{display:grid;gap:.6rem;margin-top:1.5rem}
+.maps a{display:grid;place-items:center;min-height:48px;border:1px solid var(--forest);border-radius:99px;color:inherit;font-weight:700;text-decoration:none}
+@media (max-width:52rem){.arrive{grid-template-columns:1fr}}
+.hours{max-width:44rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.hours h2{font:600 2rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+#status{display:inline-block;margin-top:1rem;padding:.35rem 1rem;border-radius:99px;background:#e8e1d6;font-weight:700}
+#status[hidden]{display:none}
+#status.open{background:var(--forest);color:var(--sand)}
+.hours table{width:100%;margin:1.5rem 0 2rem;border-collapse:collapse;background:#fff;text-align:left}
+.hours th,.hours td{padding:.8rem 1rem;border-bottom:1px solid #e6ded2}
+.hours td{text-align:right}
+.urgent{border:2px solid var(--terra);border-radius:16px;padding:1.5rem;background:#fff}
+.urgent a{display:inline-block;margin-top:1rem;padding:.8rem 1.5rem;border-radius:99px;background:var(--terra);color:var(--char);font-weight:700;text-decoration:none}
+.first{max-width:44rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem}
+.first>h2,.first>p{text-align:center}
+.first h2{font:600 2rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.first ol{list-style:none;margin-top:2.5rem}
+.first li{position:relative;padding:0 0 2rem 2.5rem;border-left:2px solid var(--terra);margin-left:.75rem}
+.first li:last-child{border-left-color:transparent;padding-bottom:0}
+.first li::before{content:"";position:absolute;left:-.7rem;top:.15rem;width:1.2rem;height:1.2rem;border-radius:50%;background:var(--forest);border:3px solid var(--sand)}
+.first span{font-size:.85rem;font-weight:700}
+.space{max-width:64rem;margin:auto;padding:clamp(3rem,7vw,5rem) 1.25rem;text-align:center}
+.space h2{font:600 2rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+.space ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.space img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;background:#dfe5dc}
+.space figcaption{margin-top:.5rem;font-weight:600}
+@media (max-width:36rem){.space ul{grid-template-columns:1fr}}
+.callback{padding:clamp(3rem,7vw,5rem) 1.25rem}
+.callback form{display:grid;gap:.5rem;max-width:30rem;margin:auto;background:var(--forest);color:var(--sand);padding:2rem 1.5rem;border-radius:20px}
+.callback h2{font:600 1.8rem "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;text-align:center}
+.callback label{font-weight:700;margin-top:.5rem}
+.callback input:not([type=checkbox]),.callback select,.callback button{font:inherit;width:100%;min-height:48px;padding:0 .8rem;border:0;border-radius:8px;background:#fff;color:var(--char)}
+.callback .consent{display:flex;gap:.6rem;align-items:flex-start;font-weight:400;font-size:.85rem}
+.consent input{width:1.25rem;height:1.25rem;flex:none}
+.callback button{margin-top:.75rem;background:var(--terra);font-weight:700;cursor:pointer}
+.callback :focus-visible{outline:3px solid var(--sand);outline-offset:2px}
+.mini{background:var(--forest);color:var(--sand);text-align:center;padding:2.5rem 1.25rem}
+.mini address{font-style:normal;margin:.5rem 0}
+.mini a{color:inherit;display:inline-block;padding:.6rem .25rem}
+.mini a:focus-visible{outline-color:var(--sand)}
+.dock{display:none}
+@media (max-width:48rem){
+ body{padding-bottom:calc(4.5rem + env(safe-area-inset-bottom))}
+ .dock{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;position:fixed;left:0;right:0;bottom:0;z-index:10;background:#fff;padding:.6rem .6rem calc(.6rem + env(safe-area-inset-bottom));border-top:1px solid #e6ded2}
+ .dock a{display:grid;place-items:center;min-height:48px;border:1px solid var(--forest);border-radius:99px;color:var(--forest);font-weight:700;text-decoration:none}
+ .dock a:last-child{background:var(--terra);border-color:var(--terra);color:var(--char)}
+}
+</style>
+</head>
+<body>
+<header class="site">
+  <p class="top">Gentle, unhurried care for nervous patients</p>
+  <div class="bar">
+    <a class="logo" href="/">Your Clinic Name</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="service.html">Services</a>
+      <a href="doc.html">Our dentists</a>
+      <a href="contact.html">Visit us</a>
+    </nav>
+    <div class="actions">
+      <a href="tel:+10000000000" aria-label="Call (000) 000-0000">Call us</a>
+      <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+      <a class="book" href="/book">Book Appointment</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="reach" aria-labelledby="reach-title">
+    <h1 id="reach-title">Visit Our Dental Clinic in Your City</h1>
+    <p>Call, send a message or pick a time online.</p>
+    <div class="quick">
+      <a href="tel:+10000000000">Call us</a>
+      <a href="sms:+10000000000">Text us</a>
+      <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+    </div>
+    <iframe class="calendar" src="https://YOUR-BOOKING-PROVIDER.example/your-clinic" title="Book an appointment online"></iframe>
+    <a class="fallback" href="https://YOUR-BOOKING-PROVIDER.example/your-clinic">Open the booking calendar in a new page</a>
+  </section>
+  <section class="arrive" aria-labelledby="arrive-title">
+  <iframe src="https://www.google.com/maps?q=Your+Clinic+Name+Your+City&output=embed" title="Map to our clinic" loading="lazy"></iframe>
+  <div class="card">
+    <h2 id="arrive-title">Getting here</h2>
+    <address>[Street address]<br>[City, State, ZIP]</address>
+    <h3>Parking</h3>
+    <p>[Exact parking instructions and any charge.]</p>
+    <h3>Nearby landmarks</h3>
+    <p>[Landmark and walking directions from it.]</p>
+    <div class="maps">
+      <a href="https://www.google.com/maps/dir/?api=1&destination=Your+Clinic+Name+Your+City" rel="noopener">Open in Google Maps</a>
+      <a href="https://maps.apple.com/?daddr=Your+Clinic+Name+Your+City" rel="noopener">Open in Apple Maps</a>
+    </div>
+  </div>
+</section>
+<section class="hours" aria-labelledby="hours-title">
+  <h2 id="hours-title">Clinic hours</h2>
+  <p id="status" hidden></p>
+  <table>
+    <tbody>
+      <tr data-day="Mon" data-open="09:00" data-close="18:00"><th scope="row">Monday</th><td>9:00 am to 6:00 pm</td></tr>
+      <tr data-day="Tue" data-open="09:00" data-close="18:00"><th scope="row">Tuesday</th><td>9:00 am to 6:00 pm</td></tr>
+      <tr data-day="Wed" data-open="09:00" data-close="18:00"><th scope="row">Wednesday</th><td>9:00 am to 6:00 pm</td></tr>
+      <tr data-day="Thu" data-open="09:00" data-close="18:00"><th scope="row">Thursday</th><td>9:00 am to 6:00 pm</td></tr>
+      <tr data-day="Fri" data-open="09:00" data-close="18:00"><th scope="row">Friday</th><td>9:00 am to 6:00 pm</td></tr>
+      <tr data-day="Sat" data-open="09:00" data-close="14:00"><th scope="row">Saturday</th><td>9:00 am to 2:00 pm</td></tr>
+      <tr data-day="Sun"><th scope="row">Sunday</th><td>Closed</td></tr>
+    </tbody>
+  </table>
+  <div class="urgent">
+    <h3>Toothache or broken crown?</h3>
+    <p>We hold 2 slots daily for same-day emergencies on open days, subject to availability.</p>
+    <a href="tel:+10000000000">Call for an emergency slot</a>
+  </div>
+</section>
+<section class="first" aria-labelledby="first-title">
+  <h2 id="first-title">Your first 45 minutes</h2>
+  <p>A calm first visit, with no surprise drilling.</p>
+  <ol>
+    <li>
+      <span>About 10 minutes</span>
+      <h3>A warm welcome</h3>
+      <p>We greet you, check your medical history and hear any worries.</p>
+    </li>
+    <li>
+      <span>About 15 minutes</span>
+      <h3>Digital scan</h3>
+      <p>We scan your teeth and explain what you’re seeing on screen.</p>
+    </li>
+    <li>
+      <span>About 20 minutes</span>
+      <h3>Private consultation</h3>
+      <p>You talk with the doctor about options, costs and next steps. Nothing is treated without your agreement.</p>
+    </li>
+  </ol>
+</section>
+<section class="space" aria-labelledby="space-title">
+  <h2 id="space-title">A calm place to be</h2>
+  <ul>
+    <li><figure><img src="/images/clinic-reception.webp" alt="Reception desk at our clinic" width="800" height="600" loading="lazy"><figcaption>Reception</figcaption></figure></li>
+    <li><figure><img src="/images/clinic-lounge.webp" alt="Waiting lounge at our clinic" width="800" height="600" loading="lazy"><figcaption>Waiting lounge</figcaption></figure></li>
+    <li><figure><img src="/images/clinic-suite.webp" alt="Treatment suite with dental chair" width="800" height="600" loading="lazy"><figcaption>Treatment suite</figcaption></figure></li>
+    <li><figure><img src="/images/clinic-sterilisation.webp" alt="Instrument sterilisation area" width="800" height="600" loading="lazy"><figcaption>Sterilisation area</figcaption></figure></li>
+  </ul>
+</section>
+<section class="callback" aria-labelledby="callback-title">
+  <form action="/api/callback" method="post">
+    <h2 id="callback-title">Request a callback</h2>
+    <label for="cb-name">Name</label>
+    <input id="cb-name" name="name" autocomplete="name" required>
+    <label for="cb-phone">Phone number</label>
+    <input id="cb-phone" name="phone" type="tel" autocomplete="tel" required>
+    <label for="cb-time">Preferred time</label>
+    <select id="cb-time" name="time" required>
+      <option>Morning</option>
+      <option>Afternoon</option>
+    </select>
+    <label class="consent"><input type="checkbox" name="sms_consent" value="yes"> You may send me automated texts about this request. Message and data rates may apply. Reply STOP to opt out.</label>
+    <button type="submit">Call me back</button>
+  </form>
+</section>
+<script>
+(() => {
+  const zone = 'America/New_York'; // your clinic's time zone
+  const badge = document.getElementById('status');
+  const update = () => {
+    const parts = new Intl.DateTimeFormat('en-US', {timeZone: zone, weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'}).formatToParts(new Date());
+    const get = type => parts.find(p => p.type === type).value;
+    const row = document.querySelector(`[data-day="${get('weekday')}"]`);
+    const now = `${get('hour')}:${get('minute')}`;
+    const open = now >= row.dataset.open && now < row.dataset.close;
+    badge.textContent = open ? 'Open now' : 'Closed now';
+    badge.classList.toggle('open', open);
+    badge.hidden = false;
+  };
+  update();
+  setInterval(update, 60000);
+})();
+</script>
+</main>
+<footer class="mini">
+  <p><strong>Your Clinic Name</strong></p>
+  <address>[Street address], [City, State, ZIP]</address>
+  <p><a href="tel:+10000000000">(000) 000-0000</a> · <a href="/privacy">Privacy policy</a></p>
+  <p>© 2027 Your Clinic Name</p>
+</footer>
+<nav class="dock" aria-label="Quick contact">
+  <a href="tel:+10000000000">Call</a>
+  <a href="https://wa.me/10000000000" rel="noopener">WhatsApp</a>
+  <a href="#callback-title">Callback</a>
+</nav>
+<script src="/cms.js" defer></script>
+</body>
+</html>
