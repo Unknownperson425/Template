@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f6f4ee">
-<title>Launch Kit — Website Builder</title>
+<title>Template Swapper</title>
 <style>
-:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#173a32;background:#f6f4ee;font-synthesis:none;text-rendering:optimizeLegibility}
+:root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#173a32;background:#f6f4ee}
 *{box-sizing:border-box}
 body{margin:0}
-header{background:#173a32;color:#fff;padding:1.4rem max(1.25rem,calc((100vw - 64rem)/2))}
+header{background:#173a32;color:#fff;padding:1.4rem max(1.25rem,calc((100vw - 68rem)/2))}
 header p{margin:.25rem 0 0;color:#d4e5d8}
-main{max-width:64rem;margin:2rem auto;padding:0 1.25rem 3rem}
+main{max-width:68rem;margin:2rem auto;padding:0 1.25rem 3rem}
 h1{font-size:clamp(1.8rem,4vw,2.6rem);margin:.4rem 0}
-.intro{max-width:48rem;line-height:1.6;color:#415950}
+.intro{max-width:52rem;line-height:1.6;color:#415950}
 form{display:grid;gap:1.25rem}
 fieldset{min-width:0;margin:0;padding:1.3rem;border:1px solid #d5ddd4;border-radius:14px;background:white}
 legend{padding:0 .4rem;font-weight:750;font-size:1.1rem}
@@ -21,80 +21,95 @@ legend{padding:0 .4rem;font-weight:750;font-size:1.1rem}
 label{display:grid;gap:.4rem;font-weight:650;font-size:.92rem}
 label.full{grid-column:1/-1}
 input,textarea{width:100%;min-height:44px;padding:.7rem .75rem;border:1px solid #aebdb4;border-radius:8px;font:inherit;color:#172721;background:#fff}
-textarea{min-height:6rem;resize:vertical}
 input[type=file]{padding:.5rem}
-input[type=color]{padding:.25rem;height:46px}
 .hint{font-size:.82rem;font-weight:400;color:#53675d;line-height:1.5}
+details.group{margin:.5rem 0;border-top:1px solid #e1e7e1;padding-top:.7rem}
+details.group summary{cursor:pointer;font-weight:700;padding:.4rem 0}
+.slot-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;padding:.5rem 0}
+.slot{min-width:0;padding:.7rem;border:1px solid #e3e8e3;border-radius:8px;background:#fbfcfa}
+.slot code{font-size:.76rem;overflow-wrap:anywhere;color:#53675d}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:1rem}
 button{min-height:48px;padding:.7rem 1.2rem;border:0;border-radius:99px;background:#bc6d51;color:#171c18;font:700 1rem system-ui;cursor:pointer}
-button:hover{filter:brightness(1.06)}
-button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #367763;outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+button:focus-visible,input:focus-visible{outline:3px solid #367763;outline-offset:2px}
 #status{font-weight:600;line-height:1.5}
-@media(max-width:42rem){main{margin-top:1.25rem}.grid{grid-template-columns:1fr}label.full{grid-column:auto}fieldset{padding:1rem}}
+.error{color:#982d21}
+@media(max-width:42rem){main{margin-top:1.25rem}.grid,.slot-list{grid-template-columns:1fr}label.full{grid-column:auto}fieldset{padding:1rem}}
 </style>
 </head>
 <body>
 <header>
-  <strong>LAUNCH KIT</strong>
-  <p>Your business website, ready to publish.</p>
+  <strong>TEMPLATE SWAPPER</strong>
+  <p>Swap this template’s placeholders, photos, and videos — keep its layout.</p>
 </header>
 <main>
-  <h1>Build your website</h1>
-  <p class="intro">Add your business details and photos, then download a complete website ZIP. Everything is prepared in your browser; your form entries and uploaded files are not sent anywhere. Extract the downloaded ZIP and upload its contents to your web host.</p>
-  <form id="builder">
+  <h1>Customize the website template</h1>
+  <p class="intro">Fill in the business details and copy, replace the template’s media slots, then download the same four-page site as a ZIP. The template files load from this hosted page. Your entries and uploads stay in your browser and are not sent to a server.</p>
+  <form id="swapper">
     <fieldset>
-      <legend>Business and website copy</legend>
+      <legend>Business details</legend>
       <div class="grid">
-        <label>Business name<input name="businessName" required value="Your Business Name"></label>
-        <label>Area or city<input name="area" required placeholder="e.g. Austin, Texas"></label>
-        <label class="full">Headline<input name="headline" required value="Great care, right here in your neighborhood"></label>
-        <label class="full">Introductory copy<textarea name="intro" required>Tell visitors who you are, what you do, and what makes your business a great choice.</textarea></label>
-        <label class="full">Services or products <span class="hint">One item per line. Each line becomes a card on the website.</span><textarea name="services" required>Personalized consultations
-Quality service
-Friendly support</textarea></label>
-        <label class="full">About your business <textarea name="about">Share a little about your team, your experience, and how you help customers.</textarea></label>
+        <label>Business name<input name="businessName" required value="Your Clinic Name"></label>
+        <label>City or service area<input name="area" required value="Your City"></label>
+        <label>Street address<input name="street" placeholder="123 Main Street"></label>
+        <label>City, state, and ZIP<input name="locality" placeholder="Austin, TX 78701"></label>
+        <label>Phone<input name="phone" type="tel" required placeholder="+1 555 123 4567"></label>
+        <label>Email<input name="email" type="email" required placeholder="hello@example.com"></label>
+        <label>WhatsApp number <span class="hint">Country code and digits, e.g. 15551234567.</span><input name="whatsapp" inputmode="numeric" placeholder="Optional"></label>
+        <label>Online booking URL <span class="hint">Optional. Without one, booking buttons go to contact.html.</span><input name="bookingUrl" type="url" placeholder="https://..."></label>
       </div>
+    </fieldset>
+    <fieldset>
+      <legend>Headline copy</legend>
+      <div class="grid">
+        <label class="full">Home page headline<textarea name="homeHeadline" rows="2"></textarea></label>
+        <label class="full">Services page headline<textarea name="implantsHeadline" rows="2"></textarea></label>
+        <label class="full">Dentist page headline<textarea name="dentistsHeadline" rows="2"></textarea></label>
+        <label class="full">Contact page headline<textarea name="contactHeadline" rows="2"></textarea></label>
+      </div>
+    </fieldset>
+    <fieldset>
+      <legend>Template copy placeholders</legend>
+      <p class="hint">Each field matches a bracketed placeholder in the original pages. Leave one empty to keep that template prompt in the downloaded site.</p>
+      <div id="copy-placeholders" class="grid"><p>Loading template placeholders…</p></div>
     </fieldset>
     <fieldset>
       <legend>Photos and video</legend>
+      <p class="hint">Choose a default photo to fill every image slot, then upload individual photos below to override any slot. Videos are optional; empty video slots are removed.</p>
       <div class="grid">
-        <label>Logo image <span class="hint">Optional. PNG, JPG, SVG, or WebP.</span><input name="logo" type="file" accept="image/*"></label>
-        <label>Hero photo <span class="hint">Optional. Shown at the top of the website.</span><input name="heroImage" type="file" accept="image/*"></label>
-        <label class="full">Gallery photos <span class="hint">Optional. Select multiple images.</span><input name="gallery" type="file" accept="image/*" multiple></label>
-        <label class="full">Business video <span class="hint">Optional. MP4 or WebM recommended.</span><input name="video" type="file" accept="video/mp4,video/webm,video/*"></label>
+        <label>Default photo for empty image slots<input name="defaultImage" type="file" accept="image/*"></label>
+        <label>Default video for empty video slots<input name="defaultVideo" type="file" accept="video/mp4,video/webm,video/*"></label>
       </div>
+      <details class="group" open><summary>Image and poster slots <span id="image-count"></span></summary><div id="image-slots" class="slot-list"></div></details>
+      <details class="group"><summary>Video and caption slots <span id="video-count"></span></summary><div id="video-slots" class="slot-list"></div></details>
     </fieldset>
     <fieldset>
-      <legend>Contact and location</legend>
+      <legend>Optional ad tracking</legend>
       <div class="grid">
-        <label>Phone<input name="phone" type="tel" required placeholder="+1 555 123 4567"></label>
-        <label>Email<input name="email" type="email" required placeholder="hello@example.com"></label>
-        <label>WhatsApp number <span class="hint">Optional. Include country code, digits only.</span><input name="whatsapp" type="tel" inputmode="numeric" placeholder="15551234567"></label>
-        <label>Street address<input name="address" placeholder="123 Main Street"></label>
-        <label class="full">Business hours <span class="hint">Optional. One line per day or schedule.</span><textarea name="hours" placeholder="Monday–Friday: 9:00 AM–5:00 PM&#10;Saturday: By appointment"></textarea></label>
-      </div>
-    </fieldset>
-    <fieldset>
-      <legend>Branding and optional ads</legend>
-      <div class="grid">
-        <label>Accent color<input name="accent" type="color" value="#bc6d51"></label>
-        <label>Google Maps link <span class="hint">Optional. Paste a share link for your location.</span><input name="maps" type="url" placeholder="https://maps.google.com/?q=..."></label>
-        <label>Meta Pixel ID <span class="hint">Optional. Leave blank to disable tracking.</span><input name="metaPixelId" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Digits only"></label>
-        <label>Google Ads tag ID <span class="hint">Optional. Use an AW-... ID.</span><input name="googleTagId" pattern="AW-[A-Za-z0-9]+" placeholder="AW-123456789"></label>
+        <label>Meta Pixel ID <span class="hint">Digits only. Loads after the site visitor accepts optional cookies.</span><input name="metaPixelId" inputmode="numeric" pattern="[0-9]{5,20}" placeholder="Optional"></label>
+        <label>Google Ads tag ID <span class="hint">AW-... ID. Loads after the site visitor accepts optional cookies.</span><input name="googleTagId" pattern="AW-[A-Za-z0-9]+" placeholder="Optional"></label>
       </div>
     </fieldset>
     <div class="actions">
-      <button type="submit">Download my website ZIP</button>
-      <span id="status" role="status" aria-live="polite"></span>
+      <button id="download" type="submit" disabled>Download swapped template ZIP</button>
+      <span id="status" role="status" aria-live="polite">Loading template files…</span>
     </div>
   </form>
 </main>
 <script>
 (() => {
-  const form = document.getElementById('builder');
+  const form = document.getElementById('swapper');
+  const button = document.getElementById('download');
   const status = document.getElementById('status');
   const encoder = new TextEncoder();
   const crcTable = new Uint32Array(256);
+  const pageFiles = ['index.html', 'service.html', 'doc.html', 'contact.html'];
+  const sourceFiles = [...pageFiles, 'content.json', 'cms.js'];
+  let template = {};
+  let mediaRefs = { images: [], videos: [] };
+  let copyTokens = [];
+  let generatedZip;
+
   for (let n = 0; n < 256; n++) {
     let c = n;
     for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
@@ -148,37 +163,121 @@ Friendly support</textarea></label>
 
   const fileBytes = async file => new Uint8Array(await file.arrayBuffer());
   const read = name => String(new FormData(form).get(name) || '').trim();
-  const fileInput = name => form.elements.namedItem(name).files;
+  const fileInput = name => form.elements.namedItem(name)?.files?.[0] || null;
   const validHttpUrl = value => {
     try {
       const url = new URL(value);
       return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : '';
     } catch { return ''; }
   };
+  const mediaType = file => {
+    if (file.type) return file.type;
+    const extension = file.name.split('.').pop().toLowerCase();
+    return ({ mp4: 'video/mp4', webm: 'video/webm', vtt: 'text/vtt' })[extension] || 'application/octet-stream';
+  };
 
-  function makeSite(data, files) {
-    const e = escapeHtml;
-    const services = data.services.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    const hours = data.hours.split(/\r?\n/).map(x => x.trim()).filter(Boolean);
-    const gallery = files.gallery.map(file => `<figure><img src="${e(file.path)}" alt="${e(data.businessName)} — gallery photo" loading="lazy"></figure>`).join('');
-    const logo = files.logo ? `<img class="logo-img" src="${e(files.logo.path)}" alt="">` : '';
-    const hero = files.heroImage ? `<img class="hero-img" src="${e(files.heroImage.path)}" alt="${e(data.businessName)}">` : '';
-    const video = files.video ? `<video controls preload="metadata" playsinline><source src="${e(files.video.path)}" type="${e(files.video.type || 'video/mp4')}">Your browser does not support video.</video>` : '';
-    const map = data.maps ? `<p><a class="button secondary" href="${e(data.maps)}" target="_blank" rel="noopener noreferrer">Open directions</a></p>` : '';
-    const whatsapp = data.whatsapp ? `<a href="https://wa.me/${e(data.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>` : '';
-    const metaId = /^\d{5,20}$/.test(data.metaPixelId) ? data.metaPixelId : '';
-    const googleId = /^AW-[A-Za-z0-9]+$/.test(data.googleTagId) ? data.googleTagId : '';
-    const contactEmail = e(data.email);
-    const title = `${data.businessName} | ${data.area}`;
-    const tracking = metaId || googleId ? `
-<aside id="cookie-notice" class="cookie" aria-label="Privacy choices">
-  <p>This site uses optional advertising cookies to measure visits and improve ads.</p>
-  <button type="button" id="allow-cookies">Allow optional cookies</button>
-  <button type="button" class="secondary" id="deny-cookies">No thanks</button>
-</aside>
-<script>
-(() => {
+  function collectTokens(html) {
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const tokens = new Set();
+    const pattern = /\[[^\[\]\n]+\]/g;
+    const walker = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest('script,style')) continue;
+      for (const match of node.nodeValue.matchAll(pattern)) tokens.add(match[0]);
+    }
+    doc.querySelectorAll('*').forEach(element => {
+      for (const name of ['alt', 'title', 'aria-label', 'placeholder']) {
+        const value = element.getAttribute(name) || '';
+        for (const match of value.matchAll(pattern)) tokens.add(match[0]);
+      }
+    });
+    return [...tokens].sort((a, b) => a.localeCompare(b));
+  }
+
+  function collectMedia(pages) {
+    const refs = { images: new Set(), videos: new Set() };
+    for (const html of Object.values(pages)) {
+      const doc = new DOMParser().parseFromString(html, 'text/html');
+      doc.querySelectorAll('[src],[poster]').forEach(element => {
+        for (const attr of ['src', 'poster']) {
+          const value = element.getAttribute(attr) || '';
+          if (value.startsWith('/images/')) refs.images.add(value);
+          if (value.startsWith('/videos/')) refs.videos.add(value);
+        }
+      });
+    }
+    return { images: [...refs.images].sort(), videos: [...refs.videos].sort() };
+  }
+
+  function renderInputs() {
+    const copyContainer = document.getElementById('copy-placeholders');
+    copyContainer.replaceChildren();
+    copyTokens.forEach((token, index) => {
+      const label = document.createElement('label');
+      label.className = 'full';
+      label.textContent = token;
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.dataset.copyToken = token;
+      input.placeholder = `Replace ${token}`;
+      input.id = `copy-token-${index}`;
+      label.htmlFor = input.id;
+      label.appendChild(input);
+      copyContainer.appendChild(label);
+    });
+
+    const makeSlot = (ref, category, index) => {
+      const label = document.createElement('label');
+      label.className = 'slot';
+      const path = document.createElement('code');
+      path.textContent = ref;
+      const input = document.createElement('input');
+      input.type = 'file';
+      input.dataset.mediaPath = ref;
+      input.accept = category === 'images' ? 'image/*' : (ref.endsWith('.vtt') ? '.vtt,text/vtt' : 'video/mp4,video/webm,video/*');
+      input.id = `media-${category}-${index}`;
+      label.htmlFor = input.id;
+      label.append(path, input);
+      return label;
+    };
+
+    const imageContainer = document.getElementById('image-slots');
+    imageContainer.replaceChildren(...mediaRefs.images.map((ref, index) => makeSlot(ref, 'images', index)));
+    const videoContainer = document.getElementById('video-slots');
+    videoContainer.replaceChildren(...mediaRefs.videos.map((ref, index) => makeSlot(ref, 'videos', index)));
+    document.getElementById('image-count').textContent = `(${mediaRefs.images.length})`;
+    document.getElementById('video-count').textContent = `(${mediaRefs.videos.length})`;
+  }
+
+  function loadTemplate() {
+    return Promise.all(sourceFiles.map(async path => {
+      const response = await fetch(new URL(path, location.href), { cache: 'no-store' });
+      if (!response.ok) throw new Error(`Could not load template file: ${path} (${response.status})`);
+      return [path, path.endsWith('.json') ? await response.json() : await response.text()];
+    })).then(entries => {
+      template = Object.fromEntries(entries);
+      copyTokens = [...new Set(pageFiles.flatMap(path => collectTokens(template[path])))];
+      mediaRefs = collectMedia(Object.fromEntries(pageFiles.map(path => [path, template[path]])));
+      document.querySelector('[name="homeHeadline"]').value = template['content.json'].home || '';
+      document.querySelector('[name="implantsHeadline"]').value = template['content.json'].implants || '';
+      document.querySelector('[name="dentistsHeadline"]').value = template['content.json'].dentists || '';
+      document.querySelector('[name="contactHeadline"]').value = template['content.json'].contact || '';
+      renderInputs();
+      button.disabled = false;
+      status.textContent = `Loaded ${pageFiles.length} pages, ${mediaRefs.images.length} image slots, ${mediaRefs.videos.length} video/caption slots, and ${copyTokens.length} copy placeholders.`;
+    }).catch(error => {
+      status.className = 'error';
+      status.textContent = `${error.message}. This swapper needs to be hosted beside the template files.`;
+      console.error(error);
+    });
+  }
+
+  function makeTracking(metaId, googleId) {
+    if (!metaId && !googleId) return '';
+    return `(() => {
   const notice = document.getElementById('cookie-notice');
+  if (!notice) return;
   function enableTracking() {
     ${metaId ? `!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${metaId}');fbq('track','PageView');` : ''}
     ${googleId ? `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;gtag('js',new Date());gtag('config','${googleId}');const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=${googleId}';document.head.appendChild(s);` : ''}
@@ -190,79 +289,223 @@ Friendly support</textarea></label>
     if (window.fbq) fbq('track','Lead');
     if (window.gtag) gtag('event','generate_lead');
   }));
-})();
-<\/script>` : '';
-    const hourLines = hours.length ? `<ul class="hours">${hours.map(line => `<li>${e(line)}</li>`).join('')}</ul>` : '';
+})();`;
+  }
 
-    return `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${e(data.intro.slice(0, 155))}">
-<meta name="theme-color" content="${e(data.accent)}">
-<title>${e(title)}</title>
-<style>
-:root{--ink:#173a32;--paper:#f6f4ee;--accent:${e(data.accent)};--muted:#52665e}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:inherit}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:3px}.wrap{width:min(72rem,calc(100% - 2rem));margin:auto}.top{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid #d9e0d9}.nav{min-height:4.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.brand{display:flex;align-items:center;gap:.7rem;font-weight:800;text-decoration:none}.logo-img{max-width:3rem;max-height:3rem;object-fit:contain}.nav-links{display:flex;gap:1.2rem;align-items:center}.nav-links a{text-decoration:none;font-weight:650}.button,button{display:inline-flex;align-items:center;justify-content:center;min-height:2.9rem;padding:.65rem 1.1rem;border:0;border-radius:999px;background:var(--accent);color:#171c18;text-decoration:none;font:700 1rem system-ui;cursor:pointer}.button.secondary,button.secondary{background:transparent;border:1px solid var(--ink);color:var(--ink)}.hero{padding:clamp(3rem,8vw,6.5rem) 0;display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}.hero.text-only{grid-template-columns:1fr}.eyebrow{font-weight:750;color:var(--muted)}h1,h2,h3{line-height:1.15}h1{font:600 clamp(2.4rem,6vw,4.7rem)/1.07 Georgia,serif;margin:.5rem 0 1rem;letter-spacing:-.03em}.hero p{font-size:1.1rem;color:#364d43}.hero-img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1.4rem;background:#dfe5dc}.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}.section{padding:clamp(3rem,7vw,5rem) 0}.section h2{font:600 clamp(2rem,4vw,3rem) Georgia,serif;margin:0 0 1rem}.lede{max-width:48rem;color:#364d43}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem;margin-top:1.5rem}.card{padding:1.5rem;background:white;border:1px solid #dfe4dd;border-radius:1rem}.card h3{margin:.2rem 0 .6rem;font:600 1.35rem Georgia,serif}.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:1rem}.gallery figure{margin:0}.gallery img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:1rem;background:#dfe5dc}.video{width:min(100%,48rem);display:block;max-height:36rem;margin:1.5rem auto;border-radius:1rem;background:#10221c}.contact{background:var(--ink);color:var(--paper);padding:3rem 0}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.contact a{color:inherit}.contact details{font-size:1.05rem}.contact .button.secondary{color:var(--paper);border-color:var(--paper)}.contact form{display:grid;gap:.65rem}.contact label{font-weight:650}.contact input,.contact textarea{width:100%;padding:.75rem;border:1px solid #b8c8bd;border-radius:.5rem;font:inherit}.hours{padding:0;list-style:none}.hours li{padding:.35rem 0;border-bottom:1px solid #587064}.footer{padding:1rem 0;font-size:.9rem}.cookie{position:fixed;z-index:5;left:1rem;right:1rem;bottom:1rem;margin:auto;max-width:48rem;padding:1rem;background:white;color:var(--ink);border:1px solid #bbc9c0;border-radius:1rem;box-shadow:0 8px 32px #0002;display:flex;flex-wrap:wrap;align-items:center;gap:.7rem}.cookie p{flex:1 1 100%;margin:0}.cookie[hidden]{display:none}@media(max-width:48rem){.nav{align-items:flex-start;padding:.75rem 0;flex-direction:column}.nav-links{flex-wrap:wrap}.hero{grid-template-columns:1fr;gap:1.5rem}.hero-img{order:-1}.contact-grid{grid-template-columns:1fr}.actions>*{flex:1}}
-</style>
-</head>
-<body>
-<header class="top"><nav class="wrap nav" aria-label="Main navigation"><a class="brand" href="#home">${logo}${e(data.businessName)}</a><div class="nav-links"><a href="#services">Services</a><a href="#about">About</a><a href="#contact">Contact</a></div><a class="button" href="tel:${e(data.phone.replace(/[^\d+]/g,''))}">Call now</a></nav></header>
-<main id="home">
-<section class="wrap hero${hero ? '' : ' text-only'}"><div><p class="eyebrow">${e(data.area)}</p><h1>${e(data.headline)}</h1><p>${e(data.intro)}</p><div class="actions"><a class="button" href="#contact">Get in touch</a><a class="button secondary" href="mailto:${contactEmail}">Email us</a></div></div>${hero}</section>
-<section class="section"><div class="wrap"><h2 id="services">What we offer</h2><p class="lede">Explore our services and find the right fit for you.</p><div class="cards">${services.map(service => `<article class="card"><h3>${e(service)}</h3><p>Get in touch to learn more about ${e(service.toLowerCase())} and how we can help.</p></article>`).join('')}</div></div></section>
-${gallery ? `<section class="section"><div class="wrap"><h2>Our work</h2><div class="gallery">${gallery}</div></div></section>` : ''}
-${video ? `<section class="section"><div class="wrap"><h2>Meet ${e(data.businessName)}</h2>${video}</div></section>` : ''}
-<section class="section" id="about"><div class="wrap"><h2>About us</h2><p class="lede">${e(data.about || data.intro)}</p></div></section>
-<section class="contact" id="contact"><div class="wrap contact-grid"><div><h2>Visit or contact us</h2><p>${e(data.address || data.area)}</p><p><a href="tel:${e(data.phone.replace(/[^\d+]/g,''))}">${e(data.phone)}</a></p><p><a href="mailto:${contactEmail}">${contactEmail}</a></p>${whatsapp}${hourLines}${map}</div><div><h2>Send us a message</h2><form data-lead action="mailto:${contactEmail}" method="post" enctype="text/plain"><label for="visitor-name">Your name</label><input id="visitor-name" name="name" autocomplete="name" required><label for="visitor-email">Your email</label><input id="visitor-email" name="email" type="email" autocomplete="email" required><label for="visitor-message">How can we help?</label><textarea id="visitor-message" name="message" rows="4" required></textarea><button type="submit">Email us</button><small>Your email app will open to send this message.</small></form></div></div></section>
-</main>
-<footer class="wrap footer">© ${new Date().getFullYear()} ${e(data.businessName)} · ${e(data.area)}</footer>
-${tracking}
-</body>
-</html>`;
+  function addTracking(doc, metaId, googleId) {
+    if (!metaId && !googleId) return;
+    const notice = doc.createElement('aside');
+    notice.id = 'cookie-notice';
+    notice.className = 'cookie-notice';
+    notice.setAttribute('aria-label', 'Advertising cookie choices');
+    notice.innerHTML = '<p>This site uses optional advertising cookies to measure visits and improve ads.</p><button type="button" id="allow-cookies">Allow optional cookies</button><button type="button" id="deny-cookies">No thanks</button>';
+    const style = doc.createElement('style');
+    style.textContent = '.cookie-notice{position:fixed;z-index:20;left:1rem;right:1rem;bottom:1rem;margin:auto;max-width:44rem;padding:1rem;background:#fff;color:#18181b;border:1px solid #7d8a83;border-radius:12px;box-shadow:0 8px 32px #0003}.cookie-notice p{margin:0 0 .75rem}.cookie-notice button{min-height:42px;padding:.5rem .9rem;margin:.25rem;border:1px solid #1e3a2f;border-radius:99px;background:#c26d53;color:#18181b;font:600 1rem system-ui}.cookie-notice #deny-cookies{background:#fff}';
+    doc.head.appendChild(style);
+    doc.body.appendChild(notice);
+    const script = doc.createElement('script');
+    script.src = '/tracking.js';
+    script.defer = true;
+    doc.head.appendChild(script);
+  }
+
+  const replaceInTree = (doc, replacements) => {
+    const walker = doc.createTreeWalker(doc.documentElement, NodeFilter.SHOW_TEXT);
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      if (node.parentElement.closest('script,style')) continue;
+      let value = node.nodeValue;
+      for (const [needle, replacement] of replacements) value = value.split(needle).join(replacement);
+      node.nodeValue = value;
+    }
+    doc.querySelectorAll('*').forEach(element => {
+      for (const attr of [...element.attributes]) {
+        if (attr.name === 'src' || attr.name === 'poster' || attr.name === 'srcset') continue;
+        let value = attr.value;
+        for (const [needle, replacement] of replacements) value = value.split(needle).join(replacement);
+        if (value !== attr.value) element.setAttribute(attr.name, value);
+      }
+    });
+  };
+
+  async function buildWebsite() {
+    const data = {
+      businessName: read('businessName'),
+      area: read('area'),
+      street: read('street'),
+      locality: read('locality'),
+      phone: read('phone'),
+      email: read('email'),
+      whatsapp: read('whatsapp').replace(/\D/g, ''),
+      bookingUrl: validHttpUrl(read('bookingUrl')),
+      metaPixelId: read('metaPixelId'),
+      googleTagId: read('googleTagId')
+    };
+    const phoneLink = data.phone.replace(/[^\d+]/g, '');
+    const locationText = [data.street, data.locality].filter(Boolean).join(', ') || data.area;
+    const destination = [data.businessName, locationText].filter(Boolean).join(' ');
+    const replacements = new Map([
+      ['Your Clinic Name', data.businessName],
+      ['Your City', data.area],
+      ['[Street address]', data.street],
+      ['[City, State, ZIP]', data.locality],
+      ['+10000000000', phoneLink],
+      ['(000) 000-0000', data.phone],
+      ['https://YOUR-BOOKING-PROVIDER.example/your-clinic', data.bookingUrl || 'contact.html']
+    ]);
+    document.querySelectorAll('[data-copy-token]').forEach(input => {
+      if (input.value.trim()) replacements.set(input.dataset.copyToken, input.value.trim());
+    });
+
+    const imageFiles = [];
+    const videoFiles = [];
+    const mediaMap = new Map();
+    const putMedia = async (original, file) => {
+      if (!file) return '';
+      const directory = original.startsWith('/images/') ? 'images' : 'videos';
+      const originalName = original.split('/').pop().replace(/\.[^.]+$/, '');
+      const outputName = `${safeName(originalName)}-${safeName(file.name)}`;
+      const outputPath = `${directory}/${outputName}`;
+      const item = { name: outputPath, data: await fileBytes(file) };
+      (directory === 'images' ? imageFiles : videoFiles).push(item);
+      mediaMap.set(original, `/${outputPath}`);
+      return `/${outputPath}`;
+    };
+
+    const defaultImage = fileInput('defaultImage');
+    let defaultImagePath = '';
+    if (defaultImage) {
+      const itemPath = `images/default-${safeName(defaultImage.name)}`;
+      imageFiles.push({ name: itemPath, data: await fileBytes(defaultImage) });
+      defaultImagePath = `/${itemPath}`;
+    }
+    const defaultVideo = fileInput('defaultVideo');
+    let defaultVideoPath = '';
+    if (defaultVideo) {
+      const itemPath = `videos/default-${safeName(defaultVideo.name)}`;
+      videoFiles.push({ name: itemPath, data: await fileBytes(defaultVideo) });
+      defaultVideoPath = `/${itemPath}`;
+    }
+
+    for (const input of document.querySelectorAll('[data-media-path]')) {
+      if (input.files[0]) await putMedia(input.dataset.mediaPath, input.files[0]);
+    }
+    for (const ref of mediaRefs.images) if (!mediaMap.has(ref) && defaultImagePath) mediaMap.set(ref, defaultImagePath);
+    for (const ref of mediaRefs.videos) if (!mediaMap.has(ref) && defaultVideoPath && !ref.endsWith('.vtt')) mediaMap.set(ref, defaultVideoPath);
+    const missingImages = mediaRefs.images.filter(ref => !mediaMap.has(ref));
+    if (missingImages.length) {
+      throw new Error(`${missingImages.length} image slots still need uploads. Choose a default photo or fill each remaining slot.`);
+    }
+
+    const out = [];
+    for (const pageName of pageFiles) {
+      const doc = new DOMParser().parseFromString(template[pageName], 'text/html');
+      const custom = [...replacements].sort((a, b) => b[0].length - a[0].length);
+      replaceInTree(doc, custom);
+
+      const fullLocation = [data.street, data.locality].filter(Boolean).join(', ') || data.area;
+      doc.querySelectorAll('a[href^="tel:"]').forEach(link => {
+        link.href = `tel:${phoneLink}`;
+        if (link.getAttribute('aria-label')?.startsWith('Call ')) link.setAttribute('aria-label', `Call ${data.phone}`);
+      });
+      doc.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
+        if (data.whatsapp) link.href = `https://wa.me/${data.whatsapp}`;
+        else link.remove();
+      });
+      doc.querySelectorAll('a[href^="/book"]').forEach(link => { link.href = data.bookingUrl || 'contact.html'; });
+      doc.querySelectorAll('a[href^="/services/"]').forEach(link => { link.href = 'service.html'; });
+      doc.querySelectorAll('iframe[src*="google.com/maps"]').forEach(frame => {
+        frame.src = `https://www.google.com/maps?q=${encodeURIComponent(destination)}&output=embed`;
+      });
+      doc.querySelectorAll('a[href*="google.com/maps/dir/"]').forEach(link => {
+        link.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}`;
+      });
+      doc.querySelectorAll('form[action^="/book"],form[action^="/api/callback"]').forEach(contactForm => {
+        contactForm.action = `mailto:${data.email}`;
+        contactForm.method = 'post';
+        contactForm.enctype = 'text/plain';
+        contactForm.dataset.lead = '';
+      });
+      doc.querySelectorAll('iframe.calendar').forEach(frame => {
+        if (data.bookingUrl) frame.src = data.bookingUrl;
+        else frame.remove();
+      });
+      doc.querySelectorAll('[src],[poster]').forEach(element => {
+        for (const attr of ['src', 'poster']) {
+          const ref = element.getAttribute(attr);
+          if (ref && mediaMap.has(ref)) element.setAttribute(attr, mediaMap.get(ref));
+          else if (ref?.startsWith('/videos/')) element.remove();
+        }
+        const source = element.tagName === 'SOURCE' ? element : null;
+        if (source && mediaMap.has(source.getAttribute('src'))) {
+          const file = [...document.querySelectorAll('[data-media-path]')].find(input => mediaMap.get(input.dataset.mediaPath) === source.getAttribute('src'))?.files[0] || defaultVideo;
+          if (file) source.type = mediaType(file);
+        }
+      });
+      doc.querySelectorAll('video').forEach(video => {
+        if (!video.querySelector('source[src]')) {
+          const details = video.closest('details');
+          if (details) details.remove();
+          else video.remove();
+        }
+      });
+      const json = { ...template['content.json'] };
+      json.home = read('homeHeadline');
+      json.implants = read('implantsHeadline');
+      json.dentists = read('dentistsHeadline');
+      json.contact = read('contactHeadline');
+      if (data.metaPixelId && /^\d{5,20}$/.test(data.metaPixelId)) json.metaPixelId = data.metaPixelId;
+      if (data.googleTagId && /^AW-[A-Za-z0-9]+$/.test(data.googleTagId)) json.googleTagId = data.googleTagId;
+      addTracking(doc, json.metaPixelId || '', json.googleTagId || '');
+      out.push({ name: pageName, data: encoder.encode(`<!doctype html>\n${doc.documentElement.outerHTML}`) });
+    }
+    const content = { ...template['content.json'] };
+    content.home = read('homeHeadline');
+    content.implants = read('implantsHeadline');
+    content.dentists = read('dentistsHeadline');
+    content.contact = read('contactHeadline');
+    if (data.metaPixelId && /^\d{5,20}$/.test(data.metaPixelId)) content.metaPixelId = data.metaPixelId;
+    if (data.googleTagId && /^AW-[A-Za-z0-9]+$/.test(data.googleTagId)) content.googleTagId = data.googleTagId;
+    out.push({ name: 'content.json', data: encoder.encode(`${JSON.stringify(content, null, 2)}\n`) });
+    out.push({ name: 'cms.js', data: encoder.encode(template['cms.js']) });
+    const tracking = makeTracking(content.metaPixelId || '', content.googleTagId || '');
+    if (tracking) out.push({ name: 'tracking.js', data: encoder.encode(tracking) });
+    out.push(...imageFiles, ...videoFiles);
+    out.push({
+      name: 'README.txt',
+      data: encoder.encode(`TEMPLATE WEBSITE SETUP\n\n1. Extract this ZIP.\n2. Upload the four HTML pages, content.json, cms.js, and the images/videos folders to the root of your Cloudflare Pages site.\n3. Set your domain to this deployment and test the navigation, contact details, forms, and media.\n\nThe site keeps the original template layout. If a form has no booking service, it opens the visitor's email app; it does not store or deliver submissions through a server. Optional ad pixels run only after a visitor accepts optional cookies. Check local privacy and cookie rules before publishing.\n`)
+    });
+    return out;
   }
 
   form.addEventListener('submit', async event => {
     event.preventDefault();
-    status.textContent = 'Preparing your website ZIP…';
-    const data = Object.fromEntries(new FormData(form).entries());
-    for (const key of ['businessName','area','headline','intro','services','about','phone','email','whatsapp','address','hours','maps','metaPixelId','googleTagId']) {
-      data[key] = String(data[key] || '').trim();
-    }
-    data.maps = validHttpUrl(data.maps);
-    data.whatsapp = data.whatsapp.replace(/\D/g, '');
-
+    button.disabled = true;
+    status.className = '';
+    status.textContent = 'Swapping placeholders and packaging the template…';
     try {
-      const out = [];
-      const media = { logo: null, heroImage: null, gallery: [], video: null };
-      for (const [field, file] of [['logo', fileInput('logo')[0]], ['heroImage', fileInput('heroImage')[0]], ['video', fileInput('video')[0]]]) {
-        if (!file) continue;
-        const path = `assets/${field}-${safeName(file.name)}`;
-        const item = { name: path, data: await fileBytes(file) };
-        out.push(item);
-        media[field] = { path, type: file.type };
-      }
-      for (const [index, file] of Array.from(fileInput('gallery')).entries()) {
-        const path = `assets/gallery-${index + 1}-${safeName(file.name)}`;
-        out.push({ name: path, data: await fileBytes(file) });
-        media.gallery.push({ path });
-      }
-      const page = makeSite(data, media);
-      out.unshift({ name: 'index.html', data: encoder.encode(page) });
-      out.push({ name: 'README.txt', data: encoder.encode(`WEBSITE SETUP\n\n1. Extract this ZIP.\n2. Upload index.html and the assets folder to your web host.\n3. Point your domain at the folder containing index.html.\n\nThe contact form opens the visitor's email app; it does not store or send submissions through a server. Optional ad pixels run only after a visitor accepts optional cookies. Check local privacy and cookie rules before publishing.\n`) });
-      const zip = makeZip(out);
-      const url = URL.createObjectURL(zip);
+      const files = await buildWebsite();
+      generatedZip = makeZip(files);
+      const url = URL.createObjectURL(generatedZip);
       const anchor = document.createElement('a');
       anchor.href = url;
-      anchor.download = `${safeName(data.businessName.toLowerCase()) || 'my'}-website.zip`;
+      anchor.download = `${safeName(read('businessName').toLowerCase())}-website.zip`;
       anchor.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-      status.textContent = `Done — your website ZIP contains ${out.length} file${out.length === 1 ? '' : 's'}.`;
+      const remaining = [...document.querySelectorAll('[data-copy-token]')].filter(input => !input.value.trim()).length;
+      status.textContent = remaining
+        ? `ZIP downloaded. ${remaining} bracketed copy placeholders were left unchanged; fill them before publishing if they apply.`
+        : 'Done — the original template pages and your swapped media are in the website ZIP.';
     } catch (error) {
+      status.className = 'error';
+      status.textContent = error.message || 'Could not package the template. Check your selected media files and try again.';
       console.error(error);
-      status.textContent = 'Could not build the ZIP. Check that the selected media files are readable, then try again.';
+    } finally {
+      button.disabled = false;
     }
   });
+
+  loadTemplate();
 })();
 </script>
 </body>

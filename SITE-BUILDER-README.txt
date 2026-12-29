@@ -1,15 +1,19 @@
-LAUNCH KIT WEBSITE BUILDER
+TEMPLATE SWAPPER
 
-FOR YOU
-1. Share site-builder-package.zip with your customer.
-2. They extract the ZIP and open Launch-Kit-Builder.html in a modern browser.
-3. They enter their business details and choose their image/video files.
-4. They click Download my website ZIP.
-5. They extract that second ZIP and upload index.html plus the assets folder to their web host.
+The hosted site-builder.html page fetches index.html, service.html, doc.html,
+contact.html, content.json, and cms.js from the same directory. Keep those files
+beside site-builder.html when hosting the swapper.
 
-The builder runs locally in the browser. It does not upload form entries or media.
-The generated site is a static website. Its contact form opens the visitor's email app;
-it does not store or deliver submissions through a server.
+Customers enter business details, fill template copy placeholders, upload photos
+and videos, and download a ZIP containing the original four-page template with
+their replacements. A default photo can fill image slots that have no individual
+override. Empty video slots are removed from the exported pages.
 
-Optional Meta and Google Ads pixels load only after a visitor accepts optional cookies.
-Customers are responsible for checking applicable privacy and cookie requirements.
+The swapper processes form values and media in the customer's browser; it does not
+upload them to a server. Upload the generated ZIP contents to the root of a
+Cloudflare Pages deployment.
+
+Without an online booking provider, the generated forms open the visitor's email
+app and do not store or deliver submissions through a server. Optional Meta and
+Google Ads pixels load only after a visitor accepts optional cookies. Check local
+privacy and cookie rules before publishing.
