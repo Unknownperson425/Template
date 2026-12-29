@@ -1,6 +1,6 @@
- backend:
+backend:
   name: github
-  repo: your-username/your-repo
+  repo: Unknownperson425/Template
   branch: main
 media_folder: images
 public_folder: /images
